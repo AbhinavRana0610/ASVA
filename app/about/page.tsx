@@ -3,11 +3,11 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutLong, clients, company, facility, fanair, features, ignique, mission, promoters } from "@/lib/data";
+import { aboutLong, clients, company, facility, fanair, features, ignique, mission } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "ASVA India LLP — premium kitchen chimney manufacturer in Barhi, Sonipat. Our story, mission, promoters and manufacturing facility.",
+  description: "ASVA India LLP — premium kitchen chimney manufacturer in Barhi, Sonipat. Our story, mission and manufacturing facility.",
 };
 
 export default function AboutPage() {
@@ -123,32 +123,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Promoters */}
+      {/* IGNIQUE */}
       <section className="bg-mint py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal>
-            <Heading eyebrow="Promoters" title="Led by engineers with 23+ years each in manufacturing." text="Mechanical engineers with more than 23 years each in manufacturing and operations." />
-          </Reveal>
-          <div className="mt-14 grid grid-cols-2 gap-5 md:grid-cols-3 lg:grid-cols-5">
-            {promoters.map((m, i) => (
-              <Reveal key={m.name} delay={i * 70}>
-                <div className="group h-full overflow-hidden rounded-3xl bg-white ring-1 ring-forest/10">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-forest">
-                    <Image src={m.img} alt={m.name} fill sizes="(min-width:1024px) 20vw, 50vw" className="object-cover object-top grayscale-[30%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0" />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="font-display text-xl text-forest-950">{m.name}</h3>
-                    <p className="text-sm font-semibold text-saffron-600">{m.role}</p>
-                    <p className="mt-2 text-xs leading-relaxed text-forest-950/55">{m.bio}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          {/* IGNIQUE */}
           <Reveal delay={100}>
-            <div className="mt-10 grid gap-10 overflow-hidden rounded-sm bg-forest-950 p-8 text-white sm:p-12 lg:grid-cols-2">
+            <div className="grid gap-10 overflow-hidden rounded-sm bg-forest-950 p-8 text-white sm:p-12 lg:grid-cols-2">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-saffron">Engineering & plant setup consultancy</p>
                 <h3 className="mt-4 font-display text-4xl">{ignique.title}</h3>
