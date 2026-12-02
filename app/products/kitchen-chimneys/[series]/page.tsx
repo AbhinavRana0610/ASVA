@@ -9,7 +9,7 @@ import ProductHero from "@/components/ProductHero";
 import Reveal from "@/components/Reveal";
 import ZoomImage from "@/components/ZoomImage";
 import { Arrow, Button } from "@/components/ui";
-import { chimneySeries, formatUSD, seriesBanner, seriesBannerPosition, seriesHref, seriesStats, type SeriesId } from "@/lib/data";
+import { chimneySeries, seriesBanner, seriesBannerPosition, seriesHref, seriesStats, type SeriesId } from "@/lib/data";
 
 const find = (id: string) => chimneySeries.find((s) => s.id === id);
 const short = (name: string) => name.replace(/ Motor Series$| Series$/, "");
@@ -95,8 +95,8 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
                 ))}
               </dl>
               <p className="mt-8 text-white/60">
-                Starting at <span className="text-3xl text-white">{st.priceFrom ? formatUSD(st.priceFrom) : "on request"}</span>
-                {st.priceFrom && <span className="ml-1 text-sm">USD</span>}
+                Price <span className="text-3xl text-white">on request</span>
+                <span className="mt-1 block text-sm">Enquire for current prices and dealer rates.</span>
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="#models">See all models</Button>
@@ -132,7 +132,7 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
             <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
-              Specifications & prices <em className="text-forest">side by side</em>
+              Specifications <em className="text-forest">side by side</em>
             </h2>
           </Reveal>
           <Reveal delay={100}>
@@ -145,11 +145,12 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
                         {h}
                       </th>
                     ))}
-                    {["60 cm", "75 cm", "90 cm"].map((h) => (
-                      <th key={h} scope="col" className="px-5 py-4 text-right font-bold">
-                        {h}
-                      </th>
-                    ))}
+                    <th scope="col" className="px-5 py-4 font-bold">
+                      Sizes
+                    </th>
+                    <th scope="col" className="px-5 py-4 text-right font-bold">
+                      Price
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
@@ -171,17 +172,18 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
                       <td className="px-5 py-4 text-forest-950/75">{m.specs.control}</td>
                       <td className="px-5 py-4 text-forest-950/75">{m.specs.noise}</td>
                       <td className="max-w-[200px] px-5 py-4 text-forest-950/75">{m.specs.filter}</td>
-                      {m.priceUSD.map((p, i) => (
-                        <td key={i} className="px-5 py-4 text-right font-bold text-forest">
-                          {p === null ? <span className="font-normal text-forest-950/35">—</span> : formatUSD(p)}
-                        </td>
-                      ))}
+                      <td className="whitespace-nowrap px-5 py-4 text-forest-950/75">{m.specs.sizes}</td>
+                      <td className="px-5 py-4 text-right">
+                        <Link href={`/contact?product=${encodeURIComponent(m.name)}`} className="font-bold whitespace-nowrap text-forest hover:underline">
+                          On request
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-forest-950/50">Prices in USD as per the ASVA price list. Suction ±10%.</p>
+            <p className="mt-4 text-xs text-forest-950/50">Suction ±10%. Contact us for current prices and dealer rates.</p>
           </Reveal>
         </div>
       </section>

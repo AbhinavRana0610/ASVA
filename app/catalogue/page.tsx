@@ -7,10 +7,8 @@ import { catalogueDocs, chimneys, productHref, products, series, vacuums } from 
 
 export const metadata: Metadata = {
   title: "Catalogue",
-  description: "Browse the complete ASVA India catalogue and price list — every chimney model with technical specifications.",
+  description: "Browse the complete ASVA India catalogue — every chimney model with technical specifications.",
 };
-
-const fmt = (n: number | null) => (n === null ? "—" : `$${n % 1 ? n.toFixed(2) : n}`);
 
 export default function CataloguePage() {
   return (
@@ -22,7 +20,7 @@ export default function CataloguePage() {
             The complete <span className="italic text-saffron">ASVA</span> collection.
           </>
         }
-        text="Browse every model in our digital catalogue, compare specifications in the price list, or download the original PDFs."
+        text="Browse every model in our digital catalogue, compare specifications side by side, or download the original PDFs."
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href="/catalogue/ASVA-Catalogue.pdf" download>
@@ -69,8 +67,8 @@ export default function CataloguePage() {
               {s.name}
             </a>
           ))}
-          <a href="#price-list" className="shrink-0 rounded-full bg-saffron px-4 py-2 text-sm font-semibold text-forest-950">
-            Price list
+          <a href="#specifications" className="shrink-0 rounded-full bg-saffron px-4 py-2 text-sm font-semibold text-forest-950">
+            Specifications
           </a>
         </div>
       </nav>
@@ -116,14 +114,14 @@ export default function CataloguePage() {
         })}
       </div>
 
-      {/* Price list */}
-      <section id="price-list" className="scroll-mt-32 bg-mint py-24">
+      {/* Specifications */}
+      <section id="specifications" className="scroll-mt-32 bg-mint py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
             <Heading
-              eyebrow="Price list"
-              title="Specifications & prices at a glance."
-              text="All chimneys: black powder-coated GPSP 0.50 mm (±0.05) body, 0.5 mm GPSP hood. Prices in USD per size, as per the ASVA price list."
+              eyebrow="Specifications"
+              title="Every model at a glance."
+              text="All chimneys: black powder-coated GPSP 0.50 mm (±0.05) body, 0.5 mm GPSP hood. Prices on request: contact us for current prices and dealer rates."
             />
           </Reveal>
           <Reveal delay={100}>
@@ -131,7 +129,7 @@ export default function CataloguePage() {
               <table className="w-full min-w-[1200px] text-left text-sm">
                 <thead>
                   <tr className="bg-forest text-white">
-                    {["Model code", "Model", "Category", "Motor", "Suction (m³/h)", "Noise", "Control", "Filter", "60 cm", "75 cm", "90 cm"].map((h, i) => (
+                    {["Model code", "Model", "Category", "Motor", "Suction (m³/h)", "Noise", "Control", "Filter", "Sizes", "Price"].map((h, i) => (
                       <th key={h} scope="col" className={`px-4 py-4 text-xs font-bold uppercase tracking-wider ${i >= 8 ? "bg-forest-700 text-right text-saffron" : ""}`}>
                         {h}
                       </th>
@@ -153,11 +151,12 @@ export default function CataloguePage() {
                       <td className="whitespace-nowrap px-4 py-3 text-forest-950/70">{c.specs.noise}</td>
                       <td className="px-4 py-3 text-forest-950/70">{c.specs.control}</td>
                       <td className="max-w-[200px] px-4 py-3 text-xs text-forest-950/60">{c.specs.filter}</td>
-                      {c.priceUSD.map((p, k) => (
-                        <td key={k} className="px-4 py-3 text-right font-display text-base text-forest-950">
-                          {c.priceUSD.every((x) => x === null) && k === 1 ? <span className="font-sans text-xs text-forest-950/50">On request</span> : fmt(p)}
-                        </td>
-                      ))}
+                      <td className="whitespace-nowrap px-4 py-3 text-right text-forest-950">{c.specs.sizes}</td>
+                      <td className="px-4 py-3 text-right">
+                        <Link href={`/contact?product=${encodeURIComponent(c.name)}`} className="whitespace-nowrap font-semibold text-forest hover:underline">
+                          On request
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -165,7 +164,7 @@ export default function CataloguePage() {
             </div>
           </Reveal>
           <p className="mt-4 text-sm text-forest-950/50">
-            Series codes — CRV: Curve · TT: T-Type · PYR: Pyramid · DCT: Ductless · BLDC: BLDC Motor Series. Vacuum cleaner pricing ({vacuums.length} ranges) on request.
+            Series codes — CRV: Curve · TT: T-Type · PYR: Pyramid · DCT: Ductless · BLDC: BLDC Motor Series. Vacuum cleaners ({vacuums.length} ranges) also available; prices for all products on request.
           </p>
         </div>
       </section>

@@ -6,7 +6,7 @@ import ProductHero, { PageIntro } from "@/components/ProductHero";
 import Reveal from "@/components/Reveal";
 import ZoomImage from "@/components/ZoomImage";
 import { Arrow } from "@/components/ui";
-import { chimneyIntro, chimneys, chimneySeries, formatUSD, newLaunches, seriesHref, seriesStats, whyChoose } from "@/lib/data";
+import { chimneyIntro, chimneys, chimneySeries, newLaunches, seriesHref, seriesStats, whyChoose } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Kitchen Chimneys",
@@ -18,7 +18,6 @@ const order = ["bldc", "curve", "t-type", "pyramid", "ductless"] as const;
 
 export default function KitchenChimneysPage() {
   const all = order.map((id) => ({ s: chimneySeries.find((x) => x.id === id)!, st: seriesStats(id) }));
-  const priceFrom = Math.min(...all.map((x) => x.st.priceFrom ?? Infinity));
   const maxSuction = Math.max(...all.map((x) => x.st.maxSuction));
 
   return (
@@ -36,7 +35,7 @@ export default function KitchenChimneysPage() {
             { v: String(chimneys.length), l: "Chimney models" },
             { v: String(chimneySeries.length), l: "Design series" },
             { v: maxSuction.toLocaleString("en-IN"), l: "m³/h max suction" },
-            { v: formatUSD(priceFrom), l: "Starting price (USD)" },
+            { v: "60–90", l: "cm sizes available" },
           ]}
       />
 
@@ -48,7 +47,7 @@ export default function KitchenChimneysPage() {
               Five series, <em className="text-forest">one standard of build</em>
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-forest-950/65">
-              Every series shares a 0.5 mm GPSP body with black powder coating. Open one to see each model, its full specification and prices for 60, 75 and 90 cm.
+              Every series shares a 0.5 mm GPSP body with black powder coating. Open one to see each model, its full specification and the sizes it comes in: 60, 75 and 90 cm.
             </p>
           </Reveal>
 
@@ -128,7 +127,7 @@ export default function KitchenChimneysPage() {
               <table className="w-full min-w-[820px] text-left text-sm">
                 <thead>
                   <tr className="bg-forest text-[11px] uppercase tracking-[0.14em] text-white">
-                    {["Series", "Models", "Suction", "Motor", "Noise", "Control", "From (USD)"].map((h) => (
+                    {["Series", "Models", "Suction", "Motor", "Noise", "Control", "Price"].map((h) => (
                       <th key={h} scope="col" className="px-5 py-4 font-bold">
                         {h}
                       </th>
@@ -151,13 +150,17 @@ export default function KitchenChimneysPage() {
                       <td className="px-5 py-4 text-forest-950/75">{st.motors}</td>
                       <td className="px-5 py-4 text-forest-950/75">{st.noise}</td>
                       <td className="px-5 py-4 text-forest-950/75">{st.controls.join(", ")}</td>
-                      <td className="px-5 py-4 font-bold text-forest">{st.priceFrom ? formatUSD(st.priceFrom) : "On request"}</td>
+                      <td className="px-5 py-4">
+                        <Link href="/contact" className="font-bold whitespace-nowrap text-forest hover:underline">
+                          On request
+                        </Link>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-forest-950/50">Prices in USD as per the ASVA price list. Suction ±10%.</p>
+            <p className="mt-4 text-xs text-forest-950/50">Suction ±10%. Contact us for current prices and dealer rates.</p>
           </Reveal>
         </div>
       </section>
