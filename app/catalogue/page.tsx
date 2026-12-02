@@ -20,14 +20,11 @@ export default function CataloguePage() {
             The complete <span className="italic text-saffron">ASVA</span> collection.
           </>
         }
-        text="Browse every model in our digital catalogue, compare specifications side by side, or download the original PDFs."
+        text="Browse every model in our digital catalogue, compare specifications side by side, or download the original PDF."
       >
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href="/catalogue/ASVA-Catalogue.pdf" download>
             Download Catalogue (PDF)
-          </Button>
-          <Button href="/catalogue/ASVA-Price-List.pdf" variant="ghost" download>
-            Download Price List
           </Button>
         </div>
       </PageHero>

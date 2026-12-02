@@ -401,7 +401,6 @@ export const specLabels: [keyof Chimney["specs"], string][] = [
 // PDFs on the catalogue page; each opens in an on-site viewer at /catalogue/view/<slug>.
 export const catalogueDocs = [
   { slug: "product-catalogue", title: "Product Catalogue", meta: "40 pages · PDF · 24 MB", file: "/catalogue/ASVA-Catalogue.pdf", img: "/images/products/curve-4.avif" },
-  { slug: "price-list", title: "Price List & Specifications", meta: "28 models · PDF · 1 MB", file: "/catalogue/ASVA-Price-List.pdf", img: "/images/products/bldc-9.avif" },
 ];
 
 export const nav = [

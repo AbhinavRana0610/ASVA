@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const categories = [
   { title: "Kitchen", accent: "Chimneys", sub: `${chimneys.length} models · ${chimneySeries.length} series`, img: "/images/products/curve-7.avif", href: "/products/kitchen-chimneys", dark: false },
   { title: "Vacuum", accent: "Cleaners", sub: `${vacuums.length} tank sizes · 12 to 42 L`, img: "/images/products/vacuum-hero.avif", href: "/products/vacuum-cleaners", dark: false },
-  { title: "Download", accent: "Catalogue", sub: "Full specifications & price list", img: "/images/products/stick-vacuum-collage-hd.avif", href: "/catalogue", dark: true },
+  { title: "Download", accent: "Catalogue", sub: "Full specifications for every model", img: "/images/products/stick-vacuum-collage-hd.avif", href: "/catalogue", dark: true },
 ];
 
 export default function ProductsPage() {

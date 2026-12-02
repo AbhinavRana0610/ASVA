@@ -157,7 +157,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
                     </span>
                     <span>
                       <span className="block text-forest-950">Download catalogue</span>
-                      <span className="block text-sm text-forest-950/55">All models & price list (PDF)</span>
+                      <span className="block text-sm text-forest-950/55">All models & specifications (PDF)</span>
                     </span>
                   </span>
                 </Link>
