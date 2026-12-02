@@ -172,7 +172,7 @@ export const series: {
 
 // Lifestyle banners (from the site's hero set) used at the top of each series' pages.
 export const seriesBanner: Record<SeriesId, string> = {
-  curve: "/images/banner/banner-5-curve-series.avif",
+  curve: "/images/banner/banner-11-curve-series-kitchen.avif",
   "t-type": "/images/banner/banner-3-wifi-touch-chimney.avif",
   pyramid: "/images/banner/banner-6-pyramid-series.avif",
   ductless: "/images/banner/banner-7-ductless-series.avif",
@@ -182,7 +182,7 @@ export const seriesBanner: Record<SeriesId, string> = {
 
 // Focal point for banners whose subject sits high in the photo (keeps the chimney in view).
 export const seriesBannerPosition: Partial<Record<SeriesId, string>> = {
-  curve: "object-[50%_8%]",
+  curve: "object-[50%_30%]",
   pyramid: "object-[50%_8%]",
   ductless: "object-[50%_8%]",
   bldc: "object-[50%_8%]",
