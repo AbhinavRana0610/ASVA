@@ -20,6 +20,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        img="/images/banner/contact-hero.avif"
         eyebrow="Contact Us"
         title={
           <>
