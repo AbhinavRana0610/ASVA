@@ -14,6 +14,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        img="/images/banner/about-hero.webp"
         eyebrow="About ASVA India LLP"
         title={
           <>

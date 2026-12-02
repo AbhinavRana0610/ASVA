@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
@@ -99,6 +100,7 @@ export function PageHero({
   text,
   children,
   aside,
+  img,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -106,6 +108,8 @@ export function PageHero({
   children?: ReactNode;
   /** Optional visual shown to the right of the text on large screens (below it on phones). */
   aside?: ReactNode;
+  /** Optional background image; its left side should be dark enough for the text. */
+  img?: string;
 }) {
   const copy = (
     <>
@@ -117,6 +121,12 @@ export function PageHero({
   );
   return (
     <section className="relative overflow-hidden bg-forest-950 pt-40 pb-20 text-white sm:pt-48 sm:pb-28">
+      {img && (
+        <>
+          <Image src={img} alt="" fill priority sizes="100vw" className="object-cover object-right" />
+          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/40 to-transparent lg:from-forest-950/40 lg:via-transparent" />
+        </>
+      )}
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         {aside ? (
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
