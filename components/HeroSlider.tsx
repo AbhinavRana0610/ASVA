@@ -59,8 +59,8 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-28 sm:px-6 sm:pb-32">
-            <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title} ${s.accent}`}>
-              {[...s.title.split(" ").map((w) => ({ w, em: false })), ...s.accent.split(" ").map((w) => ({ w, em: true }))].map((part, wi) => (
+            <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title} ${s.accent}`.trim()}>
+              {[...s.title.split(" ").map((w) => ({ w, em: false })), ...s.accent.split(" ").map((w) => ({ w, em: true }))].filter((part) => part.w).map((part, wi) => (
                 <span key={wi} aria-hidden className="word-mask">
                   <span style={{ "--d": `${250 + wi * 110}ms` } as CSSProperties}>{part.em ? <em>{part.w}</em> : part.w}</span>
                   {" "}
@@ -102,7 +102,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             key={s.img}
             type="button"
             onClick={() => setIndex(i)}
-            aria-label={`Show slide ${i + 1}: ${s.title} ${s.accent}`}
+            aria-label={`Show slide ${i + 1}: ${s.title} ${s.accent}`.trim()}
             aria-current={i === index || undefined}
             className="group flex h-6 flex-1 items-center"
           >
