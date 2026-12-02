@@ -154,3 +154,15 @@ export function Icon({ name, className = "h-6 w-6" }: { name: string; className?
     </svg>
   );
 }
+
+/** Green tick for the "Availability" column of the spec tables. */
+export function AvailableTick() {
+  return (
+    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-green-100 text-green-600" title="Available">
+      <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden>
+        <path d="m5 12 4 4 10-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="sr-only">Available</span>
+    </span>
+  );
+}

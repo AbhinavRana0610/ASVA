@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { Arrow, Button, Heading, PageHero } from "@/components/ui";
+import { Arrow, AvailableTick, Button, Heading, PageHero } from "@/components/ui";
 import { catalogueDocs, chimneys, productHref, products, series, vacuums } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -129,8 +129,8 @@ export default function CataloguePage() {
               <table className="w-full min-w-[1200px] text-left text-sm">
                 <thead>
                   <tr className="bg-forest text-white">
-                    {["Model code", "Model", "Category", "Motor", "Suction (m³/h)", "Noise", "Control", "Filter", "Sizes", "Price"].map((h, i) => (
-                      <th key={h} scope="col" className={`px-4 py-4 text-xs font-bold uppercase tracking-wider ${i >= 8 ? "bg-forest-700 text-right text-saffron" : ""}`}>
+                    {["Model code", "Model", "Category", "Motor", "Suction (m³/h)", "Noise", "Control", "Filter", "Sizes", "Availability"].map((h, i) => (
+                      <th key={h} scope="col" className={`px-4 py-4 text-xs font-bold uppercase tracking-wider ${i === 8 ? "bg-forest-700 text-right text-saffron" : i === 9 ? "bg-forest-700 text-center text-saffron" : ""}`}>
                         {h}
                       </th>
                     ))}
@@ -152,10 +152,8 @@ export default function CataloguePage() {
                       <td className="px-4 py-3 text-forest-950/70">{c.specs.control}</td>
                       <td className="max-w-[200px] px-4 py-3 text-xs text-forest-950/60">{c.specs.filter}</td>
                       <td className="whitespace-nowrap px-4 py-3 text-right text-forest-950">{c.specs.sizes}</td>
-                      <td className="px-4 py-3 text-right">
-                        <Link href={`/contact?product=${encodeURIComponent(c.name)}`} className="whitespace-nowrap font-semibold text-forest hover:underline">
-                          On request
-                        </Link>
+                      <td className="px-4 py-3 text-center">
+                        <AvailableTick />
                       </td>
                     </tr>
                   ))}

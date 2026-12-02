@@ -5,7 +5,7 @@ import EnquiryCta from "@/components/EnquiryCta";
 import ProductHero, { PageIntro } from "@/components/ProductHero";
 import Reveal from "@/components/Reveal";
 import ZoomImage from "@/components/ZoomImage";
-import { Arrow } from "@/components/ui";
+import { Arrow, AvailableTick } from "@/components/ui";
 import { chimneyIntro, chimneys, chimneySeries, newLaunches, seriesHref, seriesStats, whyChoose } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -127,8 +127,8 @@ export default function KitchenChimneysPage() {
               <table className="w-full min-w-[820px] text-left text-sm">
                 <thead>
                   <tr className="bg-forest text-[11px] uppercase tracking-[0.14em] text-white">
-                    {["Series", "Models", "Suction", "Motor", "Noise", "Control", "Price"].map((h) => (
-                      <th key={h} scope="col" className="px-5 py-4 font-bold">
+                    {["Series", "Models", "Suction", "Motor", "Noise", "Control", "Availability"].map((h) => (
+                      <th key={h} scope="col" className={`px-5 py-4 font-bold ${h === "Availability" ? "text-center" : ""}`}>
                         {h}
                       </th>
                     ))}
@@ -150,10 +150,8 @@ export default function KitchenChimneysPage() {
                       <td className="px-5 py-4 text-forest-950/75">{st.motors}</td>
                       <td className="px-5 py-4 text-forest-950/75">{st.noise}</td>
                       <td className="px-5 py-4 text-forest-950/75">{st.controls.join(", ")}</td>
-                      <td className="px-5 py-4">
-                        <Link href="/contact" className="font-bold whitespace-nowrap text-forest hover:underline">
-                          On request
-                        </Link>
+                      <td className="px-5 py-4 text-center">
+                        <AvailableTick />
                       </td>
                     </tr>
                   ))}
