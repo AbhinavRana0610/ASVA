@@ -3,7 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutLong, clients, company, facility, fanair, features, ignique, mission } from "@/lib/data";
+import { aboutLong, clients, company, facility, fanair, features, mission } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -120,40 +120,6 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* IGNIQUE */}
-      <section className="bg-mint py-24 sm:py-32">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <Reveal delay={100}>
-            <div className="grid gap-10 overflow-hidden rounded-sm bg-forest-950 p-8 text-white sm:p-12 lg:grid-cols-2">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-saffron">Engineering & plant setup consultancy</p>
-                <h3 className="mt-4 font-display text-4xl">{ignique.title}</h3>
-                <p className="mt-4 leading-relaxed text-white/70">{ignique.text}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {ignique.expertise.map((e) => (
-                    <span key={e} className="rounded-full bg-white/10 px-3 py-1.5 text-xs text-white/80">
-                      {e}
-                    </span>
-                  ))}
-                </div>
-                <p className="mt-6 text-sm leading-relaxed text-white/55">
-                  <strong className="text-white/80">Facilities built and past employers: </strong>
-                  {ignique.employers}
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-px self-center overflow-hidden rounded-2xl bg-white/10">
-                {ignique.stats.map((s) => (
-                  <div key={s.label} className="bg-forest-950 p-5 sm:p-6">
-                    <p className="font-display text-2xl leading-tight text-saffron sm:text-3xl">{s.value}</p>
-                    <p className="mt-2 text-sm text-white/60">{s.label}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </Reveal>
         </div>
       </section>
 
