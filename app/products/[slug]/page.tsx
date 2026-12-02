@@ -1,175 +1,202 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { Suspense } from "react";
+import EnquiryCta from "@/components/EnquiryCta";
 import ProductCard from "@/components/ProductCard";
+import ProductGallery from "@/components/ProductGallery";
+import ProductHero, { type Crumb } from "@/components/ProductHero";
+import ProductRail from "@/components/ProductRail";
 import Reveal from "@/components/Reveal";
 import SizePrice from "@/components/SizePrice";
+import SpecTable from "@/components/SpecTable";
 import { Button, Icon } from "@/components/ui";
-import { getProduct, getSeries, products, seriesHref, specLabels } from "@/lib/data";
+import { chimneys, company, getProduct, getSeries, productHref, productSpecs, seriesBanner, seriesBannerPosition, seriesHref } from "@/lib/data";
 
 export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+  return chimneys.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  return { title: p.name, description: `${p.name} (${p.code}) — ${getSeries(p.series).name} by ASVA India LLP.` };
+  return { title: p.name, description: `${p.name} (${p.code}): ${getSeries(p.series).name} by ASVA India LLP.` };
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+// params are read inside Suspense so the route's shared App Shell stays URL-independent.
+export default function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={<div className="min-h-[80svh] bg-forest-950" />}>
+      <ProductContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ProductContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
+  // Vacuum models live together on the vacuum cleaners page; keep old links working.
+  if (p.kind === "vacuum") permanentRedirect(productHref(p));
   const s = getSeries(p.series);
-  const related = products.filter((x) => x.series === p.series && x.slug !== p.slug).slice(0, 4);
-  const images = [p.img, ...(p.kind === "chimney" ? p.gallery ?? [] : [])];
+  const related = chimneys.filter((x) => x.series === p.series && x.slug !== p.slug);
+  const images = [p.img, ...(p.gallery ?? [])];
+  const enquire = `/contact?product=${encodeURIComponent(p.name)}`;
 
-  const highlights =
-    p.kind === "chimney"
-      ? [
-          { k: "Suction", v: `${p.specs.suction.toLocaleString("en-IN")} m³/h` },
-          { k: "Motor", v: p.specs.motor },
-          { k: "Noise", v: p.specs.noise },
-          { k: "Control", v: p.specs.control },
-        ]
-      : [
-          { k: "Capacities", v: p.capacities },
-          { k: "Function", v: "Wet & dry" },
-          { k: "Tank", v: "Stainless steel" },
-          { k: "Model", v: p.code },
-        ];
+  const crumbs: Crumb[] = [
+    { label: "Our Products", href: "/products" },
+    { label: "Kitchen Chimneys", href: "/products/kitchen-chimneys" },
+    { label: s.name, href: seriesHref(s.id) },
+    { label: p.name.replace(/^ASVA /, "") },
+  ];
+
+  const facts: [string, string][] = [
+    [`${p.specs.suction.toLocaleString("en-IN")} m³/h`, "Suction"],
+    [p.specs.motor, "Motor"],
+    [p.specs.noise, "Noise level"],
+    [p.specs.control, "Control"],
+  ];
+
+  const name = p.name.replace(/^ASVA /, "");
+  const [main, ...rest] = name.split(" — ");
+  const accent = rest.length ? rest.join(" ") : p.display !== "—" ? p.display : "";
 
   return (
     <>
-      <section className="relative overflow-hidden bg-forest-950 pt-32 pb-16 text-white sm:pt-36">
-        <div className="grid-lines absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_70%)]" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-          <nav className="flex flex-wrap items-center gap-2 text-sm text-white/50" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white">Home</Link>/
-            <Link href="/products" className="hover:text-white">Our Products</Link>/
-            {p.kind === "chimney" && (
-              <>
-                <Link href="/products/kitchen-chimneys" className="hover:text-white">Kitchen Chimneys</Link>/
-              </>
-            )}
-            <Link href={seriesHref(s.id)} className="hover:text-white">{p.kind === "chimney" ? s.name : "Vacuum Cleaners"}</Link>/
-            <span className="text-saffron">{p.name}</span>
-          </nav>
-        </div>
-      </section>
+      <ProductHero img={seriesBanner[s.id]} position={seriesBannerPosition[s.id]} title={main} accent={accent} crumbs={crumbs} />
 
-      <section className="relative pt-12 pb-20">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div className="sticky top-28 space-y-4">
-              <div className="relative aspect-square overflow-hidden rounded-sm bg-gradient-to-br from-white to-mint shadow-2xl shadow-forest/10 ring-1 ring-forest/10">
-                <Image src={p.img} alt={p.name} fill priority sizes="(min-width:1024px) 50vw, 100vw" className="object-contain p-10 mix-blend-multiply" />
-              </div>
-              {images.length > 1 && (
-                <div className="grid grid-cols-4 gap-3">
-                  {images.map((src) => (
-                    <div key={src} className="relative aspect-square overflow-hidden rounded-2xl bg-white ring-1 ring-forest/10">
-                      <Image src={src} alt="" fill sizes="120px" className="object-contain p-2" />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </Reveal>
-
-          <div className="lg:pt-4">
-            <Reveal>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-forest px-3 py-1 text-xs font-bold tracking-[0.2em] text-white">{s.code}</span>
-                <span className="rounded-full bg-mint px-3 py-1 text-xs font-semibold text-forest">{p.code}</span>
-                {p.kind === "chimney" && p.badge && (
-                  <span className="rounded-full bg-saffron px-3 py-1 text-xs font-bold text-forest-950">{p.badge}</span>
-                )}
-              </div>
-              <h1 className="mt-5 font-display text-5xl leading-[1] tracking-tight text-forest-950 sm:text-6xl">{p.name}</h1>
-              <p className="mt-4 text-lg text-forest-950/65">{s.blurb}</p>
+      {/* ------------------------------------------------ PRODUCT DETAILS */}
+      <section className="bg-forest-950 py-20 text-white sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+            <Reveal variant="zoom" className="lg:col-span-7">
+              <ProductGallery images={images} alt={p.name} badge={p.badge} />
             </Reveal>
-
-            <Reveal delay={100}>
-              <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-forest/10 ring-1 ring-forest/10">
-                {highlights.map((h) => (
-                  <div key={h.k} className="bg-white p-5">
-                    <dt className="text-xs font-bold uppercase tracking-[0.2em] text-forest/55">{h.k}</dt>
-                    <dd className="mt-1 font-display text-xl text-forest-950">{h.v}</dd>
+            <Reveal delay={120} className="lg:col-span-5 lg:pt-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">
+                {s.name} · {p.code}
+              </p>
+              <h2 className="mt-4 font-display text-[2.6rem] leading-[1.05] sm:text-6xl">
+                {main}
+                {accent && (
+                  <>
+                    <br />
+                    <em className="text-saffron">{accent}</em>
+                  </>
+                )}
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-white/75">
+                {`${p.specs.finish}, ${p.specs.material} body with ${p.specs.blower.toLowerCase()}, ${p.specs.filter} filter and ${p.specs.led} lighting. Available in ${p.specs.sizes}.`}
+              </p>
+              <dl className="mt-8 grid grid-cols-2 gap-px bg-white/10">
+                {facts.map(([v, l]) => (
+                  <div key={l} className="bg-forest-950 py-4 pr-4">
+                    <dt className="text-xl text-white sm:text-2xl">{v}</dt>
+                    <dd className="mt-1 text-xs uppercase tracking-[0.14em] text-white/50">{l}</dd>
                   </div>
                 ))}
               </dl>
-            </Reveal>
-
-            {p.kind === "chimney" && (
-              <Reveal delay={150} className="mt-6">
-                <SizePrice prices={p.priceUSD} />
-              </Reveal>
-            )}
-
-            <Reveal delay={200}>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button href={`/contact?product=${encodeURIComponent(p.name)}`} variant="dark">
-                  Enquire about this model
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button href={enquire} variant="tan">
+                  Enquire now
                 </Button>
-                <Button href="/catalogue" variant="outline">
-                  Full catalogue
+                <Button href={`https://wa.me/${company.whatsapp}?text=${encodeURIComponent(`Hi, I'm interested in ${p.name} (${p.code}).`)}`} variant="ghost" external>
+                  WhatsApp
                 </Button>
               </div>
-            </Reveal>
-
-            <Reveal delay={250}>
-              <h2 className="mt-14 font-display text-3xl text-forest-950">Technical specification</h2>
-              {p.kind === "chimney" ? (
-                <table className="mt-6 w-full overflow-hidden rounded-2xl text-sm ring-1 ring-forest/10">
-                  <tbody>
-                    {specLabels.map(([key, label], i) => (
-                      <tr key={key} className={i % 2 ? "bg-white" : "bg-mint/60"}>
-                        <th scope="row" className="w-2/5 px-5 py-3.5 text-left font-semibold text-forest-900">
-                          {label}
-                        </th>
-                        <td className="px-5 py-3.5 text-forest-950/75">
-                          {key === "suction" ? `${p.specs.suction.toLocaleString("en-IN")} (±10%) m³/h` : p.specs[key]}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              ) : (
-                <ul className="mt-6 grid gap-3">
-                  {p.points.map((pt) => (
-                    <li key={pt} className="flex items-start gap-3 rounded-xl bg-mint/60 px-5 py-3.5 text-forest-950/80">
-                      <Icon name="check" className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
-                      {pt}
-                    </li>
-                  ))}
-                </ul>
-              )}
             </Reveal>
           </div>
         </div>
       </section>
 
+      {/* ------------------------------------------------ SPECS + PRICE */}
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-7">
+            <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
+              Technical <em className="text-forest">specification</em>
+            </h2>
+            <p className="mt-4 text-forest-950/60">As listed in the ASVA product catalogue.</p>
+            <div className="mt-10">
+              <SpecTable rows={productSpecs(p)} />
+            </div>
+          </Reveal>
+
+          <div className="lg:col-span-5">
+            <div className="space-y-3 lg:sticky lg:top-28">
+              <Reveal delay={100}>
+                <SizePrice prices={p.priceUSD} />
+              </Reveal>
+              <Reveal delay={180}>
+                <div className="bg-forest p-6 text-white sm:p-8">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">Made in Sonipat</p>
+                  <p className="mt-3 text-2xl leading-snug">
+                    Bulk orders, OEM & <em className="text-saffron">dealer enquiries</em>
+                  </p>
+                  <ul className="mt-5 space-y-2 text-sm text-white/75">
+                    {["Manufactured at our 60,000 sq ft plant", `Available in ${p.specs.sizes}`, "Reliable after-sales support"].map((t) => (
+                      <li key={t} className="flex gap-3">
+                        <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-saffron" />
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    <Button href={enquire} variant="tan" className="w-full sm:w-auto">
+                      Get a quote
+                    </Button>
+                  </div>
+                </div>
+              </Reveal>
+              <Reveal delay={240}>
+                <Link href="/catalogue" className="group flex items-center justify-between gap-4 border border-forest-950/10 bg-white p-6 transition-colors hover:bg-mint">
+                  <span className="flex items-center gap-4">
+                    <span className="flex h-11 w-11 items-center justify-center bg-mint text-forest transition-colors group-hover:bg-forest group-hover:text-white">
+                      <Icon name="download" className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-forest-950">Download catalogue</span>
+                      <span className="block text-sm text-forest-950/55">All models & price list (PDF)</span>
+                    </span>
+                  </span>
+                </Link>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ RELATED */}
       {related.length > 0 && (
-        <section className="bg-mint py-20">
+        <section className="bg-mint py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="flex items-end justify-between gap-6">
-              <h2 className="font-display text-4xl text-forest-950">More from the {s.name}</h2>
-              <Link href={seriesHref(s.id)} className="hidden text-sm font-semibold text-forest hover:underline sm:block">
-                View all →
-              </Link>
-            </div>
-            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ProductRail
+              heading={
+                <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
+                  More from the <em className="text-forest">{s.name}</em>
+                </h2>
+              }
+            >
               {related.map((r) => (
-                <ProductCard key={r.slug} product={r} />
+                <div key={r.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[calc(25%-12px)]">
+                  <ProductCard product={r} />
+                </div>
               ))}
-            </div>
+            </ProductRail>
           </div>
         </section>
       )}
+
+      <EnquiryCta
+        title={
+          <>
+            Interested in the <em>{p.name.replace(/^ASVA /, "")}?</em>
+          </>
+        }
+        text="Send us the size and quantity you need. We will confirm price, availability and delivery."
+        product={p.name}
+      />
     </>
   );
 }

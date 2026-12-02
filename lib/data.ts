@@ -45,6 +45,23 @@ export const features = [
   { title: "After-sales support", text: "User-friendly controls, reliable service", icon: "support" },
 ] as const;
 
+// Catalogue p.2, "Why Choose ASVA Kitchen Chimneys?"
+export const whyChoose = [
+  "Advanced Suction Technology",
+  "Elegant & Modern Designs",
+  "Energy-Efficient Performance",
+  "Durable Construction & Premium Finish",
+  "Low Noise Operation",
+  "User-Friendly Controls",
+  "Reliable After-Sales Support",
+];
+
+// Catalogue p.2 (introduction) and p.37 (vacuum cleaner)
+export const chimneyIntro =
+  "High-quality kitchen chimneys engineered to provide superior smoke extraction, enhanced air quality, and a seamless cooking experience.";
+export const vacuumIntro =
+  "We manufacture high-performance vacuum cleaners equipped with powerful suction motors, multi-layer filtration, and durable body construction. Built for efficiency, long life, and effective cleaning on any surface.";
+
 export const facility = {
   location: "Barhi Industrial Area, Sonipat, Haryana",
   summary:
@@ -153,6 +170,24 @@ export const series: {
   { id: "vacuum", code: "VAC", name: "Vacuum Cleaners", blurb: "Wet & dry stainless-steel tank vacuum cleaners from 12 to 42 litres.", cover: "/images/products/vacuum-12in.avif" },
 ];
 
+// Lifestyle banners (from the site's hero set) used at the top of each series' pages.
+export const seriesBanner: Record<SeriesId, string> = {
+  curve: "/images/banner/banner-5-curve-series.avif",
+  "t-type": "/images/banner/banner-3-wifi-touch-chimney.avif",
+  pyramid: "/images/banner/banner-6-pyramid-series.avif",
+  ductless: "/images/banner/banner-7-ductless-series.avif",
+  bldc: "/images/banner/banner-8-bldc-series.avif",
+  vacuum: "/images/banner/banner-4-wet-dry-vacuums.avif",
+};
+
+// Focal point for banners whose subject sits high in the photo (keeps the chimney in view).
+export const seriesBannerPosition: Partial<Record<SeriesId, string>> = {
+  curve: "object-[50%_8%]",
+  pyramid: "object-[50%_8%]",
+  ductless: "object-[50%_8%]",
+  bldc: "object-[50%_8%]",
+};
+
 export type Chimney = {
   kind: "chimney";
   slug: string;
@@ -190,6 +225,9 @@ export type Vacuum = {
   series: "vacuum";
   display: string;
   img: string;
+  /** Lifestyle banner shown above this model's section on the vacuum cleaners page. */
+  banner: string;
+  bannerPosition: string;
   capacities: string;
   points: string[];
 };
@@ -277,6 +315,8 @@ export const vacuums: Vacuum[] = [
     series: "vacuum",
     display: "25 / 35 / 42 L",
     img: "/images/products/vacuum-12in.avif",
+    banner: "/images/banner/banner-9-vacuum-tank-12.avif",
+    bannerPosition: "object-[50%_70%]",
     capacities: "25, 35, 42 L",
     points: [
       "Power: 1,700 W",
@@ -299,6 +339,8 @@ export const vacuums: Vacuum[] = [
     series: "vacuum",
     display: "12 / 15 / 20 L",
     img: "/images/products/vacuum-10in.avif",
+    banner: "/images/banner/banner-10-vacuum-tank-10-5.avif",
+    bannerPosition: "object-[50%_65%]",
     capacities: "12, 15, 20 L",
     points: [
       "Power: 1,200 W",
@@ -316,7 +358,29 @@ export const vacuums: Vacuum[] = [
 
 export const products: Product[] = [...chimneys, ...vacuums];
 
+/** "Suction: 200 mbar · Airflow: 65 L/s" -> [["Suction","200 mbar"],["Airflow","65 L/s"]] */
+export const vacuumSpecs = (v: Vacuum): [string, string][] =>
+  v.points.flatMap((pt) =>
+    pt.split(" · ").map((part): [string, string] => {
+      const i = part.indexOf(":");
+      return [part.slice(0, i).trim(), part.slice(i + 1).trim()];
+    }),
+  );
+
+/** Spec rows for any product, in catalogue order. */
+export const productSpecs = (p: Product): [string, string][] =>
+  p.kind === "vacuum"
+    ? vacuumSpecs(p)
+    : specLabels.map(([key, label]) => [
+        label,
+        key === "suction" ? `${p.specs.suction.toLocaleString("en-IN")} (±10%) m³/h` : String(p.specs[key]),
+      ]);
+
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/** Chimneys have their own page; both vacuum models share the vacuum cleaners page. */
+export const productHref = (p: Pick<Product, "kind" | "slug">) =>
+  p.kind === "vacuum" ? `/products/vacuum-cleaners#${p.slug}` : `/products/${p.slug}`;
 export const getSeries = (id: SeriesId) => series.find((s) => s.id === id)!;
 
 export const specLabels: [keyof Chimney["specs"], string][] = [
@@ -334,6 +398,12 @@ export const specLabels: [keyof Chimney["specs"], string][] = [
   ["filter", "Filter type & size"],
   ["led", "LED light"],
   ["sizes", "Sizes available"],
+];
+
+// PDFs on the catalogue page; each opens in an on-site viewer at /catalogue/view/<slug>.
+export const catalogueDocs = [
+  { slug: "product-catalogue", title: "Product Catalogue", meta: "40 pages · PDF · 24 MB", file: "/catalogue/ASVA-Catalogue.pdf", img: "/images/products/curve-4.avif" },
+  { slug: "price-list", title: "Price List & Specifications", meta: "28 models · PDF · 1 MB", file: "/catalogue/ASVA-Price-List.pdf", img: "/images/products/bldc-9.avif" },
 ];
 
 export const nav = [

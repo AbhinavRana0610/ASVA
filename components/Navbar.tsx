@@ -4,12 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { chimneySeries, company, nav, seriesHref, upcomingCollection, upcomingProducts, vacuums } from "@/lib/data";
+import { chimneySeries, company, nav, seriesHref, upcomingCollection, upcomingProducts } from "@/lib/data";
 
 // contain: product shots on a white background, shown whole instead of cropped.
 type MenuItem = { label: string; href: string; img?: string; contain?: boolean };
 
-// Hover menu for "Our Products": category -> its series (chimneys), models (vacuums) or upcoming launches.
+// Hover menu for "Our Products": category -> its series (chimneys) or upcoming launches. Vacuums link straight to their page.
 const productMenu: { label: string; href: string; items: MenuItem[]; soon?: boolean }[] = [
   {
     label: "Kitchen Chimneys",
@@ -19,7 +19,8 @@ const productMenu: { label: string; href: string; items: MenuItem[]; soon?: bool
   {
     label: "Vacuum Cleaners",
     href: "/products/vacuum-cleaners",
-    items: vacuums.map((v) => ({ label: v.name, href: `/products/${v.slug}`, img: v.img, contain: true })),
+    // Both models share one page, so no sub-menu.
+    items: [],
   },
   {
     // No product pages yet, so these point to the "upcoming collection" section on the homepage.
@@ -104,7 +105,7 @@ export default function Navbar() {
                             <Link
                               href={cat.href}
                               onClick={blur}
-                              aria-haspopup
+                              aria-haspopup={cat.items.length > 0 || undefined}
                               className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white group-hover/cat:bg-white/10 group-hover/cat:text-saffron"
                             >
                               <span className="flex items-center gap-2">
@@ -113,11 +114,14 @@ export default function Navbar() {
                                   <span className="bg-forest px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">Soon</span>
                                 )}
                               </span>
-                              <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden>
-                                <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                              </svg>
+                              {cat.items.length > 0 && (
+                                <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" aria-hidden>
+                                  <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                              )}
                             </Link>
 
+                            {cat.items.length > 0 && (
                             <div className="invisible absolute left-full top-0 pl-2 opacity-0 transition-all duration-200 group-hover/cat:visible group-hover/cat:opacity-100 group-focus-within/cat:visible group-focus-within/cat:opacity-100">
                               <ul className={`w-72 rounded-2xl border border-white/10 bg-forest-950/95 p-2 shadow-2xl shadow-forest-950/40 backdrop-blur-xl`}>
                                 {cat.items.map((sub) => (
@@ -138,6 +142,7 @@ export default function Navbar() {
                                 ))}
                               </ul>
                             </div>
+                            )}
                           </li>
                         ))}
                       </ul>
@@ -228,6 +233,7 @@ export default function Navbar() {
                               <span className="bg-forest px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">Soon</span>
                             )}
                           </Link>
+                          {cat.items.length > 0 && (
                           <ul className="mt-2 flex flex-wrap gap-2">
                             {cat.items.map((sub) => (
                               <li key={sub.label}>
@@ -241,6 +247,7 @@ export default function Navbar() {
                               </li>
                             ))}
                           </ul>
+                          )}
                         </div>
                       ))}
                     </div>

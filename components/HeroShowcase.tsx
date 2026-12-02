@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getProduct } from "@/lib/data";
+import { getProduct, productHref } from "@/lib/data";
 
 // Products with clean white-background shots that sit well inside the round stage.
 const SLUGS = [
@@ -42,7 +42,7 @@ export default function HeroShowcase() {
       <div className="absolute inset-[8%] rounded-full bg-white shadow-[0_40px_120px_-20px_rgba(0,0,0,0.6)]" />
 
       <Link
-        href={`/products/${current.slug}`}
+        href={productHref(current)}
         aria-label={`View ${current.name}`}
         className="absolute inset-[8%] animate-float overflow-hidden rounded-full"
       >

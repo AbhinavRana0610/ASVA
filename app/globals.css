@@ -51,6 +51,10 @@
   from { transform: translateX(-100%); }
   to { transform: none; }
 }
+@keyframes heroZoom {
+  from { transform: scale(1.12); }
+  to { transform: scale(1.02); }
+}
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-14px); }
@@ -242,6 +246,7 @@ h1 .italic, h2 .italic, h3 .italic,
   .shine::after { display: none; }
   html { scroll-behavior: auto; }
   .animate-marquee, .animate-float, .animate-spin-slow, dialog[open] { animation: none; }
+  [class*="animate-[heroZoom"], [class*="animate-[fadeUp"] { animation: none; }
 }
 
 /* Grid textures from the first design are switched off in this design. */

@@ -41,43 +41,35 @@ export default function ProductBrowser() {
   }, [active, q, sort]);
 
   const activeSeries = series.find((s) => s.id === active);
+  const field = "bg-mint px-4 py-3 text-sm text-forest-950 outline-none placeholder:text-forest-950/40 focus:ring-2 focus:ring-forest/40";
 
   return (
     <div>
-      <div className="sticky top-20 z-30 -mx-4 bg-white/85 px-4 py-4 backdrop-blur-xl sm:-mx-6 sm:px-6">
+      <div className="sticky top-16 z-30 -mx-4 border-b border-forest-950/10 bg-white/90 px-4 py-4 backdrop-blur-xl sm:top-20 sm:-mx-6 sm:px-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
+          <div className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
             {[{ id: "all" as const, name: "All products" }, ...series].map((s) => {
               const count = s.id === "all" ? products.length : products.filter((p) => p.series === s.id).length;
               const on = active === s.id;
               return (
                 <button
                   key={s.id}
+                  type="button"
                   onClick={() => select(s.id)}
-                  className={`flex shrink-0 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all ${
-                    on ? "bg-forest text-white shadow-lg shadow-forest/25" : "bg-mint text-forest-900 hover:bg-mint-200"
+                  aria-pressed={on}
+                  className={`flex shrink-0 items-center gap-2 px-4 py-3 text-[12px] font-bold uppercase tracking-[0.08em] transition-colors ${
+                    on ? "bg-forest text-white" : "bg-mint text-forest-950 hover:bg-mint-200"
                   }`}
                 >
                   {s.name}
-                  <span className={`rounded-full px-2 py-0.5 text-[10px] ${on ? "bg-saffron text-forest-950" : "bg-white text-forest"}`}>{count}</span>
+                  <span className={`px-1.5 py-0.5 text-[10px] ${on ? "bg-saffron text-forest-950" : "bg-white text-forest"}`}>{count}</span>
                 </button>
               );
             })}
           </div>
           <div className="flex gap-2">
-            <input
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="Search model…"
-              aria-label="Search models"
-              className="w-full rounded-full bg-mint px-5 py-2.5 text-sm outline-none ring-forest/30 placeholder:text-forest-950/40 focus:ring-2 lg:w-56"
-            />
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as Sort)}
-              aria-label="Sort"
-              className="rounded-full bg-mint px-4 py-2.5 text-sm font-medium text-forest-900 outline-none focus:ring-2 focus:ring-forest/30"
-            >
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search model…" aria-label="Search models" className={`w-full lg:w-56 ${field}`} />
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort" className={field}>
               <option value="default">Sort: Default</option>
               <option value="suction">Highest suction</option>
               <option value="noise">Quietest</option>
@@ -87,16 +79,16 @@ export default function ProductBrowser() {
       </div>
 
       {activeSeries && (
-        <div className="mt-8 flex flex-col gap-2 rounded-3xl bg-mint p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
-          <span className="font-display text-5xl text-saffron-600">{activeSeries.code}</span>
+        <div className="mt-8 flex flex-col gap-2 border-l-4 border-saffron bg-mint p-6 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+          <span className="text-4xl text-forest">{activeSeries.code}</span>
           <div>
-            <h2 className="font-display text-2xl text-forest-950">{activeSeries.name}</h2>
+            <h3 className="text-2xl text-forest-950">{activeSeries.name}</h3>
             <p className="mt-1 text-forest-950/65">{activeSeries.blurb}</p>
           </div>
         </div>
       )}
 
-      <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {list.map((p) => (
           <ProductCard key={p.slug} product={p} />
         ))}

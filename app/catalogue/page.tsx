@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { chimneys, products, series, vacuums } from "@/lib/data";
+import { Arrow, Button, Heading, PageHero } from "@/components/ui";
+import { catalogueDocs, chimneys, productHref, products, series, vacuums } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Catalogue",
@@ -37,15 +37,11 @@ export default function CataloguePage() {
       {/* Download cards */}
       <section className="relative pt-12 pb-8">
         <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:px-6 md:grid-cols-2">
-          {[
-            { title: "Product Catalogue", meta: "40 pages · PDF · 24 MB", href: "/catalogue/ASVA-Catalogue.pdf", img: "/images/products/curve-4.avif" },
-            { title: "Price List & Specifications", meta: "28 models · PDF · 1 MB", href: "/catalogue/ASVA-Price-List.pdf", img: "/images/products/bldc-9.avif" },
-          ].map((d, i) => (
+          {catalogueDocs.map((d, i) => (
             <Reveal key={d.title} delay={i * 80} className="min-w-0">
-              <a
-                href={d.href}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href={`/catalogue/view/${d.slug}`}
+                aria-label={`Open ${d.title}`}
                 className="group flex items-center gap-4 overflow-hidden rounded-3xl bg-white p-3 pr-4 shadow-xl sm:gap-6 sm:p-4 sm:pr-8 shadow-forest/10 ring-1 ring-forest/10 transition hover:-translate-y-1"
               >
                 <div className="relative h-16 w-20 shrink-0 overflow-hidden rounded-2xl bg-mint min-[380px]:h-20 min-[380px]:w-24 sm:h-28 sm:w-36">
@@ -57,9 +53,9 @@ export default function CataloguePage() {
                   <p className="mt-1 text-sm text-forest-950/55">{d.meta}</p>
                 </div>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-saffron text-forest-950 transition group-hover:scale-110 sm:h-12 sm:w-12">
-                  <Icon name="download" className="h-5 w-5" />
+                  <Arrow className="h-5 w-5" />
                 </span>
-              </a>
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -98,7 +94,7 @@ export default function CataloguePage() {
               <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 {items.map((p, i) => (
                   <Reveal key={p.slug} delay={(i % 4) * 60}>
-                    <Link href={`/products/${p.slug}`} className="group block overflow-hidden rounded-3xl bg-mint/70 ring-1 ring-forest/5 transition hover:bg-white hover:shadow-xl hover:shadow-forest/10 hover:ring-forest/20">
+                    <Link href={productHref(p)} className="group block overflow-hidden rounded-3xl bg-mint/70 ring-1 ring-forest/5 transition hover:bg-white hover:shadow-xl hover:shadow-forest/10 hover:ring-forest/20">
                       <div className="relative aspect-[4/3] bg-white">
                         <Image src={p.img} alt={p.name} fill sizes="(min-width:1024px) 25vw, 50vw" className="object-contain p-4 transition-transform duration-500 group-hover:scale-105" />
                       </div>
@@ -147,7 +143,7 @@ export default function CataloguePage() {
                     <tr key={c.code} className={`border-t border-forest/5 transition hover:bg-saffron/10 ${i % 2 ? "bg-mint/40" : ""}`}>
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-forest-950/60">{c.code}</td>
                       <td className="px-4 py-3">
-                        <Link href={`/products/${c.slug}`} className="font-semibold text-forest-950 hover:text-forest hover:underline">
+                        <Link href={productHref(c)} className="font-semibold text-forest-950 hover:text-forest hover:underline">
                           {c.name}
                         </Link>
                       </td>

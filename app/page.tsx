@@ -22,6 +22,7 @@ import {
   upcomingCollection,
   upcomingProducts,
   type Chimney,
+  productHref,
 } from "@/lib/data";
 
 // ------------------------------------------------------------------ content
@@ -174,7 +175,7 @@ export default function Home() {
           >
             {featured.map((p) => (
               <article key={p.slug} className="flex w-[82%] shrink-0 snap-start flex-col border border-forest-950/10 bg-white p-4 sm:w-[46%] lg:w-[calc(25%-12px)]">
-                <Link href={`/products/${p.slug}`} className="relative block aspect-square bg-mint">
+                <Link href={productHref(p)} className="relative block aspect-square bg-mint">
                   {/* Larger source than the tile so the zoomed view stays sharp */}
                   <ZoomImage src={p.img} alt={p.name} sizes="(min-width:1024px) 50vw, 100vw" className="object-contain p-6 mix-blend-multiply" />
                   {p.badge && <span className="absolute top-3 left-3 bg-forest px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{p.badge}</span>}
@@ -194,7 +195,7 @@ export default function Home() {
                   ))}
                 </ul>
                 <div className="mt-6 grid grid-cols-2 gap-2">
-                  <Link href={`/products/${p.slug}`} className="group flex items-center justify-between bg-forest px-3 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white hover:bg-forest-500">
+                  <Link href={productHref(p)} className="group flex items-center justify-between bg-forest px-3 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white hover:bg-forest-500">
                     View details <Arrow className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                   </Link>
                   <Link href="/contact" className="group flex items-center justify-between bg-saffron-600 px-3 py-3 text-[11px] font-bold uppercase tracking-[0.08em] text-white hover:bg-[#8a5008]">
