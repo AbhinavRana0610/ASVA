@@ -94,10 +94,6 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
                   </div>
                 ))}
               </dl>
-              <p className="mt-8 text-white/60">
-                Price <span className="text-3xl text-white">on request</span>
-                <span className="mt-1 block text-sm">Enquire for current prices and dealer rates.</span>
-              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button href="#models">See all models</Button>
                 <Button href={`/contact?product=${encodeURIComponent(s.name)}`} variant="tan">
