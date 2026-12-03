@@ -46,7 +46,9 @@ export default function ContactPage() {
                         {l}
                       </a>
                     ) : (
-                      <p key={l}>{l}</p>
+                      <p key={l} className={l === company.name ? "text-[1.2em]" : undefined}>
+                        {l}
+                      </p>
                     ),
                   )}
                 </div>

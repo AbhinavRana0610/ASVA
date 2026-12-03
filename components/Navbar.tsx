@@ -23,6 +23,12 @@ const productMenu: { label: string; href: string; items: MenuItem[]; soon?: bool
     items: [],
   },
   {
+    // No air purifier page yet, so this goes to the enquiry form.
+    label: "Air Purifiers",
+    href: "/contact",
+    items: [],
+  },
+  {
     // No product pages yet, so these point to the "upcoming collection" section on the homepage.
     label: "Upcoming Products",
     href: "/#upcoming",

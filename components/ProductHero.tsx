@@ -76,9 +76,10 @@ export function PageIntro({ text, stats }: { text: ReactNode; stats: { v: string
           <p className="border-l-2 border-forest pl-6 text-lg leading-relaxed text-forest-950/80 sm:text-xl">{text}</p>
         </Reveal>
         <Reveal delay={120} className="lg:col-span-6">
-          <dl className="grid grid-cols-2 gap-px bg-forest-950/10 sm:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.l} className="bg-white p-4">
+          <dl className={`grid grid-cols-2 gap-px bg-forest-950/10 ${stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"}`}>
+            {stats.map((s, i) => (
+              // An odd last item spans the 2-column mobile row so no empty cell shows.
+              <div key={s.l} className={`bg-white p-4 ${stats.length % 2 && i === stats.length - 1 ? "col-span-2 sm:col-span-1" : ""}`}>
                 <dt className="text-3xl text-forest">{s.v}</dt>
                 <dd className="mt-1 text-[11px] uppercase tracking-[0.14em] text-forest-950/55">{s.l}</dd>
               </div>

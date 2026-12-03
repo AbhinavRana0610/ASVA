@@ -129,6 +129,7 @@ export const clientLogos = [
   { name: "Kaff", src: "/images/clients/kaff.avif", w: 214, hgt: 214, h: 66 },
   { name: "Lifeguard", src: "/images/clients/lifeguard.avif", w: 390, hgt: 155, h: 54 },
   { name: "Padmini", src: "/images/clients/padmini.avif", w: 197, hgt: 90, h: 48 },
+  { name: "Cadlec", src: "/images/clients/cadlec.avif", w: 420, hgt: 74, h: 30 },
 ];
 
 export const newLaunches = [

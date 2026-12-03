@@ -173,7 +173,7 @@ export default function VacuumModels({ models, whatsapp }: { models: VacuumModel
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
           <div key={m.slug} className="animate-[fadeUp_0.5s_ease-out_both] lg:col-span-7">
             <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
-              {m.tank} <em className="text-forest">specification</em>
+              <em className="text-forest">Specification</em>
             </h2>
             <p className="mt-4 text-forest-950/60">As listed in the ASVA product catalogue.</p>
             <div className="mt-10">
@@ -189,7 +189,7 @@ export default function VacuumModels({ models, whatsapp }: { models: VacuumModel
                   Bulk orders, OEM & <em className="text-saffron">dealer enquiries</em>
                 </p>
                 <ul className="mt-5 space-y-2 text-sm text-white/75">
-                  {["Manufactured at our 60,000 sq ft plant", `Tank sizes: ${m.capacities.join(", ")}`, "Reliable after-sales support"].map((t) => (
+                  {["Manufactured at our 60,000 sq ft plant", "Tank sizes: 12, 15, 20, 35, 42 L", "Reliable after-sales support"].map((t) => (
                     <li key={t} className="flex gap-3">
                       <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-saffron" />
                       {t}

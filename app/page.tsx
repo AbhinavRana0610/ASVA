@@ -95,6 +95,34 @@ export default function Home() {
     <>
       <HeroSlider slides={heroSlides} />
 
+      {/* ------------------------------------------------ CLIENT LOGOS (marquee) */}
+      <section aria-label="Brands we manufacture for" className="border-b border-forest-950/10 bg-white py-10 sm:py-12">
+        <p className="px-4 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-forest-950/55">
+          We manufacture for leading appliance brands in India
+        </p>
+        <div className="group relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          {/* Two identical halves; the track slides -50% so the loop is seamless. */}
+          <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused]">
+            {[0, 1].map((half) => (
+              <ul key={half} aria-hidden={half === 1 || undefined} className="flex shrink-0 items-center gap-16 pr-16 sm:gap-24 sm:pr-24">
+                {[...clientLogos, ...clientLogos].map((c, i) => (
+                  <li key={`${c.name}-${i}`} className="shrink-0">
+                    <Image
+                      src={c.src}
+                      alt={half === 0 && i < clientLogos.length ? `${c.name} logo` : ""}
+                      width={c.w}
+                      height={c.hgt}
+                      style={{ height: c.h * 0.75 }}
+                      className="w-auto object-contain"
+                    />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ------------------------------------------------ CATEGORIES */}
       <section className="bg-forest-950 pt-20 pb-20 text-white sm:pt-28">
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">

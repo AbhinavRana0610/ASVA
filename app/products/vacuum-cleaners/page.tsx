@@ -24,8 +24,6 @@ const shared = [
 
 export default function VacuumCleanersPage() {
   const models = vacuums.map((v) => ({ v, kv: vacuumSpecs(v) }));
-  const keys = [...new Set(models.flatMap((m) => m.kv.map(([k]) => k)))];
-  const lookup = (kv: [string, string][], k: string) => kv.find(([x]) => x === k)?.[1];
   const cards: VacuumModel[] = models.map(({ v, kv }) => ({
     slug: v.slug,
     name: v.name,
@@ -55,7 +53,6 @@ export default function VacuumCleanersPage() {
       <PageIntro
         text={vacuumIntro}
         stats={[
-            { v: "2", l: "Tank sizes" },
             { v: "12–42 L", l: "Capacities" },
             { v: "1,700 W", l: "Max power" },
             { v: "≤75 dB", l: "Quietest model" },
@@ -94,49 +91,6 @@ export default function VacuumCleanersPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------ COMPARE */}
-      <section className="bg-mint py-20 sm:py-28">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <Reveal>
-            <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
-              Tank 12″ <em className="text-forest">vs</em> Tank 10.5″
-            </h2>
-          </Reveal>
-          <Reveal delay={100}>
-            <div className="mt-10 overflow-x-auto bg-white">
-              <table className="w-full min-w-[560px] text-left text-sm">
-                <thead>
-                  <tr className="bg-forest text-white">
-                    <th scope="col" className="px-6 py-4 text-[11px] font-bold uppercase tracking-[0.14em]">Specification</th>
-                    {models.map(({ v }) => (
-                      <th key={v.slug} scope="col" className="px-6 py-4">
-                        <a href={`#${v.slug}`} className="text-[11px] font-bold uppercase tracking-[0.14em] hover:text-saffron">
-                          {v.code.split(" – ")[0]}
-                        </a>
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {keys.map((k, i) => (
-                    <tr key={k} className={`border-t border-forest-950/10 ${i % 2 ? "bg-white" : "bg-mint/60"}`}>
-                      <th scope="row" className="px-6 py-3.5 font-normal text-forest-950/60">
-                        {k}
-                      </th>
-                      {models.map(({ v, kv }) => (
-                        <td key={v.slug} className="px-6 py-3.5 text-forest-950">
-                          {lookup(kv, k) ?? <span className="text-forest-950/35">—</span>}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Reveal>
         </div>
       </section>
 
