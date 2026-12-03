@@ -405,8 +405,8 @@ export const catalogueDocs = [
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Our Products" },
   { href: "/about", label: "About Us" },
+  { href: "/products", label: "Our Products" },
   { href: "/contact", label: "Contact Us" },
   { href: "/catalogue", label: "Catalogue" },
 ];
