@@ -29,10 +29,10 @@ import {
 // Everything below comes from the ASVA documents via lib/data.ts.
 
 const heroSlides: HeroSlide[] = [
-  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Our new launched chimney: slimmest in India.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/banner-2-android-display-chimney.avif", title: "Android", accent: "Chimney", text: "Built-in streaming display. Part of the upcoming collection.", cta: "See what's next", href: "/#upcoming" },
-  { img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "An in-built Wi-Fi and voice-control chimney, coming soon.", cta: "See what's next", href: "/#upcoming" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Stainless steel tanks from 12 to 42 litres.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Big on suction, slim in profile. Meet ASVA, your kitchen chimney manufacturer.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { img: "/images/banner/banner-2-android-display-chimney.avif", title: "Android", accent: "Chimney", text: "A kitchen chimney manufacturer for smoky stir-fries and kitchens worth showing off.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
 ];
 
 const tabAccent: Record<string, string> = {

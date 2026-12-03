@@ -11,7 +11,7 @@ import Reveal from "@/components/Reveal";
 import SizePrice from "@/components/SizePrice";
 import SpecTable from "@/components/SpecTable";
 import { Button, Icon } from "@/components/ui";
-import { chimneys, company, getProduct, getSeries, productHref, productSpecs, seriesBanner, seriesBannerPosition, seriesHref } from "@/lib/data";
+import { chimneys, company, getProduct, getSeries, productHref, productQuotes, productSpecs, seriesBanner, seriesBannerPosition, seriesHref } from "@/lib/data";
 
 export function generateStaticParams() {
   return chimneys.map((p) => ({ slug: p.slug }));
@@ -86,6 +86,11 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
                   </>
                 )}
               </h2>
+              {productQuotes[p.slug] && (
+                <blockquote className="mt-6 border-l-2 border-saffron pl-5 font-display text-xl leading-snug text-white/90 italic sm:text-2xl">
+                  “{productQuotes[p.slug]}”
+                </blockquote>
+              )}
               <p className="mt-6 text-lg leading-relaxed text-white/75">
                 {`${p.specs.finish}, ${p.specs.material} body with ${p.specs.blower.toLowerCase()}, ${p.specs.filter} filter and ${p.specs.led} lighting. Available in ${p.specs.sizes}.`}
               </p>

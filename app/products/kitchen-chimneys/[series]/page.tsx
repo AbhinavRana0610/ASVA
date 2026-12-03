@@ -9,7 +9,7 @@ import ProductHero from "@/components/ProductHero";
 import Reveal from "@/components/Reveal";
 import ZoomImage from "@/components/ZoomImage";
 import { Arrow, AvailableTick, Button } from "@/components/ui";
-import { chimneySeries, seriesBanner, seriesBannerPosition, seriesHref, seriesStats, type SeriesId } from "@/lib/data";
+import { chimneySeries, seriesBanner, seriesBannerPosition, seriesHref, seriesQuotes, seriesStats, type SeriesId } from "@/lib/data";
 
 const find = (id: string) => chimneySeries.find((s) => s.id === id);
 const short = (name: string) => name.replace(/ Motor Series$| Series$/, "");
@@ -85,6 +85,11 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
                 <br />
                 <em className="text-saffron">{s.id === "bldc" ? "Motor Series" : "Series"}</em>
               </h2>
+              {seriesQuotes[s.id as SeriesId] && (
+                <blockquote className="mt-6 border-l-2 border-saffron pl-5 font-display text-xl leading-snug text-white/90 italic sm:text-2xl">
+                  “{seriesQuotes[s.id as SeriesId]}”
+                </blockquote>
+              )}
               <p className="mt-6 text-lg leading-relaxed text-white/75">{s.blurb}</p>
               <dl className="mt-8 grid grid-cols-2 gap-px bg-white/10">
                 {facts.map(([v, l]) => (

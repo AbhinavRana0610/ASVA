@@ -3,7 +3,7 @@ import Image from "next/image";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutLong, clients, company, facility, fanair, features, mission } from "@/lib/data";
+import { aboutLong, aboutQuotes, clients, company, facility, fanair, features, mission } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -78,9 +78,25 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Quotes */}
+      <section className="bg-mint py-20 sm:py-24">
+        <div className="mx-auto grid max-w-7xl gap-4 px-4 sm:grid-cols-2 sm:px-6">
+          {aboutQuotes.map((q, i) => (
+            <Reveal key={q} delay={i * 90}>
+              <figure className="flex h-full gap-5 bg-white p-7 sm:p-9">
+                <span aria-hidden className="font-display text-6xl leading-[0.8] text-saffron">“</span>
+                <blockquote className="font-display text-xl leading-snug text-forest-950 sm:text-2xl">{q}</blockquote>
+              </figure>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+
       {/* Mission */}
-      <section className="relative overflow-hidden bg-forest py-24 text-white sm:py-32">
-        <div className="grid-lines absolute inset-0 opacity-70" />
+      <section className="relative isolate overflow-hidden bg-forest py-[66px] text-white sm:py-[94px]">
+        <Image src="/images/company/hood-assembly-line.avif" alt="" fill sizes="100vw" className="-z-10 object-cover" />
+        {/* Green tint keeps the white text readable over the photo. */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/90 via-forest/85 to-forest/70" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 className="font-display text-6xl leading-[0.95] sm:text-7xl">

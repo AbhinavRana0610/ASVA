@@ -404,6 +404,24 @@ export const catalogueDocs = [
   { slug: "product-catalogue", title: "Product Catalogue", meta: "40 pages · PDF · 24 MB", file: "/catalogue/ASVA-Catalogue.pdf", img: "/images/products/curve-4.avif" },
 ];
 
+// Marketing quotes (client copy doc, Dec 2026). Rendered with quote marks by the page.
+export const aboutQuotes = [
+  "From laser cutting to final assembly, we’re a manufacturer that shapes kitchen chimneys in Sonipat.",
+  "We’re the manufacturer behind kitchen chimneys for Indian appliance brands, made on our Sonipat shop floor.",
+  "At ASVA, we’re a manufacturer that puts kitchen chimney noise to the test in-house.",
+  "We’re a manufacturer that takes chimney bodies from sheet metal to powder-coated finish under one roof.",
+];
+
+export const productQuotes: Record<string, string> = {
+  "bldc-4-slim-25": "When the wok starts smoking, this manufacturer brings 2,500 m³/h of suction to the hob.",
+  "t-type-3": "Hands busy at the hob? This manufacturer puts chimney control in a wave.",
+  "hexagonal-ductless": "No room for ductwork? This manufacturer gives your kitchen a ductless option.",
+};
+
+export const seriesQuotes: Partial<Record<SeriesId, string>> = {
+  curve: "A curve above the hob, a light on the pan, from a manufacturer of curved-glass chimneys.",
+};
+
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About Us" },
