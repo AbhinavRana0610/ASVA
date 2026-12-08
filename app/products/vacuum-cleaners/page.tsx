@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 
 // Taken from the two spec pages in the catalogue (pp. 38–39).
 const shared = [
-  { icon: "wave", title: "Wet &", accent: "dry", text: "One machine for liquid spills as well as dust and debris." },
-  { icon: "shield", title: "Stainless", accent: "steel tank", text: "Tanks from 12 to 42 litres in stainless steel." },
-  { icon: "wind", title: "Strong", accent: "airflow", text: "Up to 120–130 L/s from a 1,700 W motor." },
-  { icon: "check", title: "Ready", accent: "to use", text: "Floor, round and crevice tools included." },
+  { icon: "wave", title: "Wet &", accent: "dry", text: "One machine for liquid spills as well as dust and debris.", img: "/images/products/vacuum-feature-6vfncy.webp" },
+  { icon: "shield", title: "Stainless", accent: "steel tank", text: "Tanks from 12 to 42 litres in stainless steel.", img: "/images/products/vacuum-feature-vpuy89.webp" },
+  { icon: "wind", title: "Strong", accent: "airflow", text: "Up to 120–130 L/s from a 1,700 W motor.", img: "/images/products/vacuum-feature-cx5vae.webp" },
+  { icon: "check", title: "Ready", accent: "to use", text: "Floor, round and crevice tools included.", img: "/images/products/vacuum-feature-ew5m8x.webp" },
 ];
 
 export default function VacuumCleanersPage() {
@@ -77,31 +77,41 @@ export default function VacuumCleanersPage() {
       <VacuumModels models={cards} whatsapp={company.whatsapp} />
 
       {/* ------------------------------------------------ SHARED FEATURES */}
-      <section className="relative isolate overflow-hidden">
-        <Image src="/images/products/vacuum-hero.avif" alt="" fill sizes="100vw" className="parallax-img -z-10 object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/80 via-black/55 to-black/30" />
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12">
+      {/* Light band so it reads as its own section above the dark enquiry CTA. */}
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-36 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <h2 className="font-display text-[2.4rem] leading-[1.1] text-white sm:text-[3.2rem]">
+            <h2 className="font-display text-[2.4rem] leading-[1.1] text-forest-950 sm:text-[3.2rem]">
               Built for efficiency,
               <br />
-              <em>made to last.</em>
+              <em className="text-forest">made to last.</em>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">Powerful suction motors, multi-layer filtration and durable body construction.</p>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-forest-950/70">Powerful suction motors, multi-layer filtration and durable body construction.</p>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
             {shared.map((f, i) => (
               <Reveal key={f.accent} delay={i * 110} variant="zoom" className={i % 2 === 1 ? "lg:translate-y-12" : ""}>
-                <div className="group h-full bg-mint p-6">
-                  <span className="flex h-12 w-12 items-center justify-center bg-white text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
-                    <Icon name={f.icon} />
-                  </span>
-                  <h3 className="mt-6 font-display text-2xl leading-tight text-forest-950">
-                    {f.title}
-                    <br />
-                    <em className="text-forest">{f.accent}</em>
-                  </h3>
-                  <p className="mt-3 text-[0.92rem] leading-relaxed text-forest-950/70">{f.text}</p>
+                <div className="group h-full overflow-hidden bg-mint">
+                  <div className="relative aspect-square overflow-hidden bg-white">
+                    <Image
+                      src={f.img}
+                      alt=""
+                      fill
+                      sizes="(min-width:1024px) 16vw, (min-width:640px) 45vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="p-6">
+                    <span className="flex h-12 w-12 items-center justify-center bg-white text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
+                      <Icon name={f.icon} />
+                    </span>
+                    <h3 className="mt-6 font-display text-2xl leading-tight text-forest-950">
+                      {f.title}
+                      <br />
+                      <em className="text-forest">{f.accent}</em>
+                    </h3>
+                    <p className="mt-3 text-[0.92rem] leading-relaxed text-forest-950/70">{f.text}</p>
+                  </div>
                 </div>
               </Reveal>
             ))}

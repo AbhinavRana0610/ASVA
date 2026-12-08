@@ -13,7 +13,7 @@ export const company = {
     "Barhi Industrial Area, Sonipat",
     "Haryana – 131101, India",
   ],
-  phones: ["+91 98119 37730", "+91 83684 74702"],
+  phones: ["+91 98119 37730"],
   whatsapp: "919811937730",
   email: "anuragbansal@asvaindia.co.in",
   website: "www.asvaindia.co.in",
