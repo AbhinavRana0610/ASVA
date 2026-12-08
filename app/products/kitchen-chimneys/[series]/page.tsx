@@ -14,6 +14,15 @@ import { chimneySeries, seriesBanner, seriesBannerPosition, seriesHref, seriesQu
 const find = (id: string) => chimneySeries.find((s) => s.id === id);
 const short = (name: string) => name.replace(/ Motor Series$| Series$/, "");
 
+// Optional text-free product film shown after the series details.
+const seriesFilm: Partial<Record<string, { src: string; label: string }>> = {
+  curve: { src: "/videos/Kitchen_chimney_product_advertis_cf6d1cca.mp4", label: "Curve Series kitchen chimney product film" },
+  "t-type": { src: "/videos/Kitchen_chimney_extracting_smoke_75dfede9_clean.mp4", label: "T-Type Series kitchen chimney extracting smoke" },
+  pyramid: { src: "/videos/Kitchen_chimney_pyramid_fd841bac_clean.mp4", label: "Pyramid Series kitchen chimney clearing cooking smoke" },
+  bldc: { src: "/videos/Kitchen_chimney_bldc_0f8004d4_clean.mp4", label: "BLDC Motor Series chimney with motion-sensor control" },
+  ductless: { src: "/videos/Kitchen_ventilation_037f24e1_clean.mp4", label: "Ductless Series chimney filter assembly close-up" },
+};
+
 export function generateStaticParams() {
   return chimneySeries.map((s) => ({ series: s.id }));
 }
@@ -40,6 +49,7 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
   if (!s) notFound();
   const st = seriesStats(s.id as SeriesId);
   const others = chimneySeries.filter((x) => x.id !== s.id);
+  const film = seriesFilm[s.id];
 
   const facts: [string, string][] = [
     [String(st.count), st.count === 1 ? "Model" : "Models"],
@@ -109,6 +119,24 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------ PRODUCT FILM (video only, no text) */}
+      {film && (
+        <section className="bg-forest-950">
+          <video
+            key={film.src}
+            src={film.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={film.label}
+            // 16:9 source shown 20% shorter (16:7.2 = 20:9), cropped evenly top and bottom.
+            className="block aspect-[20/9] w-full object-cover"
+          />
+        </section>
+      )}
 
       {/* ------------------------------------------------ MODELS */}
       <section id="models" className="scroll-mt-24 py-20 sm:py-28">

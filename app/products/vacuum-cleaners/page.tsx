@@ -59,6 +59,21 @@ export default function VacuumCleanersPage() {
           ]}
       />
 
+      {/* ------------------------------------------------ PRODUCT FILM (video only, no text) */}
+      <section className="bg-forest-950">
+        <video
+          src="/videos/Vacuum_cleaner_b835fbf8_clean.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="ASVA wet and dry vacuum cleaner picking up a spill"
+          // 16:9 source shown 20% shorter (20:9), cropped evenly top and bottom, matching the chimney series films.
+          className="block aspect-[20/9] w-full object-cover"
+        />
+      </section>
+
       <VacuumModels models={cards} whatsapp={company.whatsapp} />
 
       {/* ------------------------------------------------ SHARED FEATURES */}
@@ -97,7 +112,7 @@ export default function VacuumCleanersPage() {
       <EnquiryCta
         title={
           <>
-            Need vacuum cleaners <em>in bulk?</em>
+            Big messes deserve <em>bigger suction.</em>
           </>
         }
         text="We supply homes, offices and retail partners. Tell us the tank size and quantity and we will send a quote."

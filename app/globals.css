@@ -233,7 +233,27 @@ h1 .italic, h2 .italic, h3 .italic,
   .parallax-img { animation: parallax linear both; animation-timeline: view(); }
 }
 
+/* White-labelling band above the footer: saffron with a light sweep passing over it. */
+.promo-band {
+  background: linear-gradient(90deg, #f59e1b, var(--color-saffron) 30%, #ffd28a 50%, var(--color-saffron) 70%, #f59e1b);
+  box-shadow: 0 6px 20px -8px rgb(12 36 33 / 0.45);
+}
+.promo-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: promoShine 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes promoShine {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .promo-band::after { animation: none; display: none; }
   .reveal, .reveal[data-v], .reveal[data-v="clip"] > * { opacity: 1; transform: none; clip-path: none; transition: none; }
   .reveal[data-v="clip"] img { transform: none; transition: none; }
   .reveal[data-v="unveil"] img, .reveal[data-v="unveil"] .unveil-text { filter: none; opacity: 1; transform: none; transition: none; }

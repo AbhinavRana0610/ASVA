@@ -30,7 +30,7 @@ import {
 
 const heroSlides: HeroSlide[] = [
   { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Big on suction, slim in profile. Meet ASVA, your kitchen chimney manufacturer.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/banner-2-android-display-chimney.avif", title: "Android", accent: "Chimney", text: "A kitchen chimney manufacturer for smoky stir-fries and kitchens worth showing off.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", text: "A kitchen chimney manufacturer for smoky stir-fries and kitchens worth showing off.", cta: "See what's next", href: "/#upcoming" },
   { img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
   { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
 ];
@@ -65,9 +65,10 @@ const featuredSlugs = ["bldc-4-slim-25", "curve-6-dj", "t-type-3", "pyramid-6", 
 const featured = featuredSlugs.map((s) => chimneys.find((c) => c.slug === s)).filter((c): c is Chimney => Boolean(c));
 
 const curated = [
-  { title: "Advanced", accent: "Suction", text: features[0].text + ", from motion-sensor BLDC models.", img: "/images/products/bldc-4.avif" },
-  { title: "Energy", accent: "Efficient", text: features[2].text + ", with no capacitor and noise below 57 dB.", img: "/images/products/bldc-9.avif" },
-  { title: "Durable", accent: "Build", text: features[3].text + ", in 60, 75 and 90 cm.", img: "/images/products/curve-4.avif" },
+  // cover: a full scene photo (dark background) that fills its frame instead of sitting on white.
+  { title: "Advanced", accent: "Suction", text: features[0].text + ", from motion-sensor BLDC models.", img: "/images/banner/Futuristic Transparent Air Purifier Hood.png", cover: true },
+  { title: "Energy", accent: "Efficient", text: features[2].text + ", with no capacitor and noise below 57 dB.", img: "/images/banner/Futuristic Kitchen Hood Airflow Visualization.png", cover: true },
+  { title: "Durable", accent: "Build", text: features[3].text + ", in 60, 75 and 90 cm.", img: "/images/banner/Premium Exploded-View Range Hood.png", cover: true },
 ];
 
 const help = [
@@ -176,7 +177,7 @@ export default function Home() {
               <Reveal key={c.accent} delay={i * 120} variant="zoom" className={i === 1 ? "sm:translate-y-16" : ""}>
                 <div className="h-full bg-mint p-4 pb-6">
                   <div className="relative aspect-[4/3] bg-white">
-                    <Image src={c.img} alt="" fill sizes="(min-width:1024px) 18vw, (min-width:640px) 30vw, 90vw" className="object-contain p-3" />
+                    <Image src={c.img} alt="" fill sizes="(min-width:1024px) 18vw, (min-width:640px) 30vw, 90vw" className={c.cover ? "object-cover" : "object-contain p-3"} />
                   </div>
                   <h3 className="mt-5 font-display text-2xl leading-tight text-forest-950">
                     {c.title}
@@ -299,6 +300,39 @@ export default function Home() {
           <p className="mt-6 text-sm text-forest-950/60">
             Also in-house: powder coating line · drum manufacturing · NPT / BIS / QC lab · sound testing room
           </p>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------ FACTORY FILM */}
+      <section className="bg-forest-950 py-20 text-white sm:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
+          <Reveal variant="clip" className="lg:col-span-7">
+            <div className="relative aspect-video overflow-hidden bg-forest-900 shadow-2xl shadow-black/40">
+              {/* Muted, looping clip; no controls, like a moving photo. */}
+              <video
+                src="/videos/Worker_assembling_stainless_stee_c7e3a1f5.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="Worker assembling a stainless steel kitchen chimney at the ASVA factory"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </div>
+          </Reveal>
+          <Reveal delay={150} className="lg:col-span-5">
+            <Eyebrow light>Made in India</Eyebrow>
+            <h2 className="mt-6 font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
+              Stainless steel, shaped <span className="italic text-saffron">with precision.</span>
+            </h2>
+            <p className="mt-6 text-lg leading-relaxed text-white/70">
+              From sheet metal to the finished hood, every ASVA chimney takes shape on our own factory floor in Barhi, Sonipat.
+            </p>
+            <div className="mt-8">
+              <Button href="/about">Our story</Button>
+            </div>
+          </Reveal>
         </div>
       </section>
 

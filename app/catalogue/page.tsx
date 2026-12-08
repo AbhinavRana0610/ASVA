@@ -14,6 +14,7 @@ export default function CataloguePage() {
   return (
     <>
       <PageHero
+        img="/images/banner/Gemini_Generated_Image_m89lbum89lbum89l_clean.png"
         eyebrow="Catalogue"
         title={
           <>
