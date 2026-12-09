@@ -79,40 +79,50 @@ export default function VacuumCleanersPage() {
       {/* ------------------------------------------------ SHARED FEATURES */}
       {/* Light band so it reads as its own section above the dark enquiry CTA. */}
       <section className="bg-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-36 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <h2 className="font-display text-[2.4rem] leading-[1.1] text-forest-950 sm:text-[3.2rem]">
+        <div className="mx-auto max-w-7xl px-4 pt-20 pb-24 sm:px-6 sm:pt-28 sm:pb-32">
+          {/* Heading row: title left, supporting line right, divided by a rule. */}
+          <Reveal className="grid items-end gap-6 border-b border-forest-950/10 pb-10 lg:grid-cols-12">
+            <h2 className="font-display text-[2.4rem] leading-[1.1] text-forest-950 sm:text-[3.2rem] lg:col-span-7">
               Built for efficiency,
               <br />
               <em className="text-forest">made to last.</em>
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-forest-950/70">Powerful suction motors, multi-layer filtration and durable body construction.</p>
+            <p className="max-w-md text-lg leading-relaxed text-forest-950/70 lg:col-span-5 lg:justify-self-end">
+              Powerful suction motors, multi-layer filtration and durable body construction.
+            </p>
           </Reveal>
-          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-4">
+
+          {/* Full-bleed photo cards with the copy laid over a dark gradient. */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {shared.map((f, i) => (
-              <Reveal key={f.accent} delay={i * 110} variant="zoom" className={i % 2 === 1 ? "lg:translate-y-12" : ""}>
-                <div className="group h-full overflow-hidden bg-mint">
-                  <div className="relative aspect-square overflow-hidden bg-white">
-                    <Image
-                      src={f.img}
-                      alt=""
-                      fill
-                      sizes="(min-width:1024px) 16vw, (min-width:640px) 45vw, 100vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <span className="flex h-12 w-12 items-center justify-center bg-white text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
+              <Reveal key={f.accent} delay={i * 110} variant="zoom">
+                <article className="group relative aspect-[3/4] overflow-hidden bg-forest-950 shadow-[0_20px_50px_-25px_rgba(6,40,30,0.55)]">
+                  <Image
+                    src={f.img}
+                    alt=""
+                    fill
+                    sizes="(min-width:1024px) 22vw, (min-width:640px) 45vw, 100vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/55 to-transparent transition-opacity duration-500 group-hover:opacity-95" />
+
+                  <div className="absolute inset-x-0 top-0 flex items-center justify-between p-5">
+                    <span className="flex h-11 w-11 items-center justify-center bg-white/90 text-forest backdrop-blur transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
                       <Icon name={f.icon} />
                     </span>
-                    <h3 className="mt-6 font-display text-2xl leading-tight text-forest-950">
+                    <span className="font-display text-sm tracking-[0.2em] text-white/80">0{i + 1}</span>
+                  </div>
+
+                  <div className="absolute inset-x-0 bottom-0 p-6">
+                    <h3 className="font-display text-2xl leading-tight text-white">
                       {f.title}
                       <br />
-                      <em className="text-forest">{f.accent}</em>
+                      <em className="text-saffron">{f.accent}</em>
                     </h3>
-                    <p className="mt-3 text-[0.92rem] leading-relaxed text-forest-950/70">{f.text}</p>
+                    <span className="mt-4 block h-px w-10 bg-white/40 transition-all duration-500 group-hover:w-20 group-hover:bg-saffron" />
+                    <p className="mt-4 text-[0.92rem] leading-relaxed text-white/80">{f.text}</p>
                   </div>
-                </div>
+                </article>
               </Reveal>
             ))}
           </div>
