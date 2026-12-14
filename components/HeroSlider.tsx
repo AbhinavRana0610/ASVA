@@ -14,6 +14,8 @@ const smoke = [
 
 export type HeroSlide = {
   img: string;
+  /** Small line above the title. */
+  eyebrow?: string;
   title: string;
   accent: string;
   text: string;
@@ -59,6 +61,15 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
           <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-4 pb-28 sm:px-6 sm:pb-32">
+            {s.eyebrow && (
+              <p
+                className={`mb-4 text-[11px] font-bold uppercase tracking-[0.22em] text-saffron transition-all duration-700 sm:text-xs ${
+                  i === index ? "translate-y-0 opacity-100 delay-200" : "translate-y-6 opacity-0"
+                }`}
+              >
+                {s.eyebrow}
+              </p>
+            )}
             <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title} ${s.accent}`.trim()}>
               {[...s.title.split(" ").map((w) => ({ w, em: false })), ...s.accent.split(" ").map((w) => ({ w, em: true }))].filter((part) => part.w).map((part, wi) => (
                 <span key={wi} aria-hidden className="word-mask">

@@ -137,7 +137,7 @@ async function ProductContent({ params }: { params: Promise<{ slug: string }> })
                 <div className="bg-forest p-6 text-white sm:p-8">
                   <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">Made in Sonipat</p>
                   <p className="mt-3 text-2xl leading-snug">
-                    Bulk orders, OEM & <em className="text-saffron">dealer enquiries</em>
+                    Let&apos;s talk about the range <em className="text-saffron">you have in mind.</em>
                   </p>
                   <ul className="mt-5 space-y-2 text-sm text-white/75">
                     {["Manufactured at our 60,000 sq ft plant", `Available in ${p.specs.sizes}`, "Reliable after-sales support"].map((t) => (

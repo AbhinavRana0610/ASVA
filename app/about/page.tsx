@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutQuotes, clients, company, facility, fanair, features, mission } from "@/lib/data";
+import { aboutQuotes, clients, company, facility, fanair, mission } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -55,16 +55,16 @@ export default function AboutPage() {
 
           <div className="lg:col-span-6">
             <Reveal>
-              <Heading eyebrow="Who we are" title="A manufacturer of premium kitchen appliances." />
+              <Heading eyebrow="Our role" title="A considered partner for the range you want to build." />
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-forest-950/70">
-                We design and build kitchen chimneys for strong smoke extraction, cleaner air and easier cooking.
+                We are a white-label kitchen chimney manufacturing partner, helping businesses develop product ranges they can bring to market under their own brands.
               </p>
             </Reveal>
             <ul className="mt-10 space-y-5">
               {[
-                { icon: "wind", title: "Engineered for performance", text: "Strong suction, low noise, energy-efficient motors." },
-                { icon: "factory", title: "A chimney for every kitchen", text: "From sleek designer hoods to heavy-duty models." },
-                { icon: "shield", title: "Cleaner, healthier homes", text: "Fresher air and more comfortable kitchens." },
+                { icon: "factory", title: "Manufacturing-minded", text: "Build a coherent chimney range around your brand and market." },
+                { icon: "shape", title: "Designed to be yours", text: "Explore product details, finishes, branding, and packaging options." },
+                { icon: "support", title: "Partner-led approach", text: "Start with your brief and shape the right route forward together." },
               ].map((s, i) => (
                 <Reveal as="li" key={s.title} delay={120 + i * 100} variant="right" className="group flex items-center gap-5">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-mint text-forest transition-colors duration-300 group-hover:bg-forest group-hover:text-white">
@@ -125,10 +125,17 @@ export default function AboutPage() {
           </Reveal>
           <div className="flex flex-col justify-center lg:col-span-6">
             <Reveal>
-              <Heading eyebrow="Why choose ASVA kitchen chimneys" title="Built with precision. Backed by service." />
+              <Heading eyebrow="What we bring to the table" title="The building blocks of a distinctive range." />
             </Reveal>
             <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              {features.map((f, i) => (
+              {[
+                { icon: "factory", title: "Manufacturing capabilities", text: "Discuss the chimney formats, construction choices, and specifications appropriate to your proposed collection." },
+                { icon: "shape", title: "Product customization", text: "Explore suitable finishes, design details, and feature options to help define the character of your range." },
+                { icon: "shield", title: "Quality assurance", text: "Align on agreed specifications and quality checkpoints as part of a considered production process." },
+                { icon: "wave", title: "Scalable planning", text: "Plan a collection with room to develop as product needs and demand change over time." },
+                { icon: "download", title: "Packaging support", text: "Consider how protective packaging and customer-facing presentation fit the agreed product direction." },
+                { icon: "bolt", title: "Branding support", text: "Discuss appropriate brand applications so the finished range feels connected to your wider identity." },
+              ].map((f, i) => (
                 <Reveal key={f.title} delay={i * 60}>
                   <div className="flex h-full items-start gap-4 rounded-2xl bg-mint p-5">
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-forest text-saffron">
@@ -162,9 +169,9 @@ export default function AboutPage() {
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-forest-950/90 via-forest-950/30 to-transparent" />
         <div className="mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
           <Reveal>
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">Inside our factory</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">Made with intention</p>
             <h2 className="mt-4 max-w-3xl font-display text-4xl leading-[1.05] text-balance sm:text-6xl">
-              Every chimney, built <span className="italic text-saffron">with care</span> in Barhi, Sonipat.
+              Consistency starts <span className="italic text-saffron">before production.</span>
             </h2>
             <PullQuote light className="mt-8 max-w-2xl">{aboutQuotes[0]}</PullQuote>
           </Reveal>
@@ -263,7 +270,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal>
-              <Heading light eyebrow="Our clients" title="Trusted by India's leading appliance brands." text={`We manufacture for leading appliance brands in India: ${clients.join(", ")}.`} />
+              <Heading light eyebrow="Our clients" title="Behind your brand. Beside your vision." text="We work with brands, distributors, and retailers to shape kitchen chimney collections made for their own customers, identity, and ambitions." />
               <PullQuote light className="mt-8">{aboutQuotes[1]}</PullQuote>
               <div className="mt-10">
                 <Button href="/contact">Partner with us</Button>

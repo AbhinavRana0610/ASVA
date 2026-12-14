@@ -28,11 +28,13 @@ import {
 // ------------------------------------------------------------------ content
 // Everything below comes from the ASVA documents via lib/data.ts.
 
+const heroEyebrow = "Made in our own factory · Barhi, Sonipat";
+
 const heroSlides: HeroSlide[] = [
-  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Big on suction, slim in profile. Meet ASVA, your kitchen chimney manufacturer.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", text: "A kitchen chimney manufacturer for smoky stir-fries and kitchens worth showing off.", cta: "See what's next", href: "/#upcoming" },
-  { img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { eyebrow: heroEyebrow, img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Big on suction, slim in profile. Meet ASVA, your kitchen chimney manufacturer.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { eyebrow: heroEyebrow, img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", text: "A kitchen chimney manufacturer for smoky stir-fries and kitchens worth showing off.", cta: "See what's next", href: "/#upcoming" },
+  { eyebrow: heroEyebrow, img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
+  { eyebrow: heroEyebrow, img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
 ];
 
 const tabAccent: Record<string, string> = {
@@ -99,7 +101,7 @@ export default function Home() {
       {/* ------------------------------------------------ CLIENT LOGOS (marquee) */}
       <section aria-label="Brands we manufacture for" className="border-b border-forest-950/10 bg-white py-10 sm:py-12">
         <p className="px-4 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-forest-950/55">
-          We manufacture for leading appliance brands in India
+          The factory behind India&apos;s trusted appliance brands
         </p>
         <div className="group relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           {/* Two identical halves; the track slides -50% so the loop is seamless. */}
@@ -129,7 +131,7 @@ export default function Home() {
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <h2 className="max-w-2xl font-display text-[2.4rem] leading-[1.1] text-white/75 sm:text-[3.4rem]">
-              Step into a cleaner, <em className="text-white">healthier kitchen</em>
+              Built on our shop floor. <em className="text-white">Made for your kitchen.</em>
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-3 md:grid-cols-3">
@@ -164,12 +166,12 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 className="font-display text-[2.4rem] leading-[1.1] text-white sm:text-[3.2rem]">
-              Engineered for performance,
+              Engineered on our shop floor,
               <br />
-              <em>designed for living.</em>
+              <em>designed for your kitchen.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">
-              Every ASVA chimney balances powerful suction, energy efficiency, low-noise operation and contemporary aesthetics.
+              Every ASVA chimney is cut, bent, welded and powder-coated in our own Sonipat plant, then tested for suction and noise before it leaves.
             </p>
           </Reveal>
           <div className="grid gap-3 sm:grid-cols-3 lg:col-span-7">
@@ -197,9 +199,12 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <ProductRail
             heading={
-              <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
-                Featured <em className="text-forest">Models</em>
-              </h2>
+              <div>
+                <h2 className="font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
+                  Featured <em className="text-forest">Models</em>
+                </h2>
+                <p className="mt-3 text-forest-950/65">Every model here is built and tested in our Sonipat plant.</p>
+              </div>
             }
           >
             {featured.map((p) => (
@@ -245,7 +250,7 @@ export default function Home() {
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <h2 className="text-center font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
-              Our newly launched <em className="text-forest">chimneys</em>
+              Fresh off our <em className="text-forest">production line</em>
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -272,6 +277,9 @@ export default function Home() {
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <Eyebrow>Manufacturing facility</Eyebrow>
+            <h2 className="mt-4 max-w-3xl font-display text-[2.2rem] leading-tight text-forest-950 text-balance sm:text-[3rem]">
+              From sheet metal to finished chimney, <em className="text-forest">under one roof.</em>
+            </h2>
           </Reveal>
           <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
             {facility.stats.map((s) => (
@@ -322,13 +330,14 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={150} className="lg:col-span-5">
-            <Eyebrow light>Made in India</Eyebrow>
+            <Eyebrow light>Private-label partnership</Eyebrow>
             <h2 className="mt-6 font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
-              Stainless steel, shaped <span className="italic text-saffron">with precision.</span>
+              Your name out front. <span className="italic text-saffron">A capable partner behind it.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-white/70">
-              From sheet metal to the finished hood, every ASVA chimney takes shape on our own factory floor in Barhi, Sonipat.
+              A private-label range should belong to the brand selling it. We work behind the scenes to help translate your product direction into kitchen chimneys with a consistent look and a clear market fit.
             </p>
+            <p className="mt-5 text-lg font-semibold text-saffron">From your brief to your brand.</p>
             <div className="mt-8">
               <Button href="/about">Our story</Button>
             </div>
@@ -349,7 +358,7 @@ export default function Home() {
               Our promoters are mechanical engineers with more than 23 years each in manufacturing and operations.
             </p>
             <div className="mt-10 border-t border-forest-950/15 pt-8">
-              <p className="text-sm text-forest-950/60">We manufacture for leading appliance brands in India</p>
+              <p className="font-display text-2xl text-forest-950">Our manufacturing, <em className="text-forest">your branding</em></p>
               <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-6">
                 {clientLogos.map((c) => (
                   <Image key={c.name} src={c.src} alt={`${c.name} logo`} width={c.w} height={c.hgt} style={{ height: c.h * 0.6 }} className="w-auto object-contain" />
