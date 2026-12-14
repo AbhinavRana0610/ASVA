@@ -165,7 +165,7 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
             </h2>
           </Reveal>
           <Reveal delay={100}>
-            <div className="mt-10 overflow-x-auto bg-white">
+            <div className="relative mt-10 overflow-x-auto bg-white">
               <table className="w-full min-w-[980px] text-left text-sm">
                 <thead>
                   <tr className="bg-forest text-[11px] uppercase tracking-[0.14em] text-white">

@@ -123,7 +123,7 @@ export default function CataloguePage() {
             />
           </Reveal>
           <Reveal delay={100}>
-            <div className="mt-12 overflow-x-auto rounded-3xl bg-white shadow-xl shadow-forest/5 ring-1 ring-forest/10">
+            <div className="relative mt-12 overflow-x-auto rounded-3xl bg-white shadow-xl shadow-forest/5 ring-1 ring-forest/10">
               <table className="w-full min-w-[1200px] text-left text-sm">
                 <thead>
                   <tr className="bg-forest text-white">
