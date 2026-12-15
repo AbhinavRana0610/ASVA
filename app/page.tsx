@@ -28,13 +28,11 @@ import {
 // ------------------------------------------------------------------ content
 // Everything below comes from the ASVA documents via lib/data.ts.
 
-const heroEyebrow = "Made in our own factory · Barhi, Sonipat";
-
 const heroSlides: HeroSlide[] = [
-  { eyebrow: heroEyebrow, img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Big on suction, slim in profile. Meet ASVA, your kitchen chimney manufacturer.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { eyebrow: heroEyebrow, img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", text: "A kitchen chimney manufacturer for smoky stir-fries and kitchens worth showing off.", cta: "See what's next", href: "/#upcoming" },
-  { eyebrow: heroEyebrow, img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
-  { eyebrow: heroEyebrow, img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", text: "Manufacturing smart chimneys for brands ready to lead the market.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
 ];
 
 const tabAccent: Record<string, string> = {
@@ -131,7 +129,7 @@ export default function Home() {
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <h2 className="max-w-2xl font-display text-[2.4rem] leading-[1.1] text-white/75 sm:text-[3.4rem]">
-              Built on our shop floor. <em className="text-white">Made for your kitchen.</em>
+              A range with <em className="text-white">room to grow.</em>
             </h2>
           </Reveal>
           <div className="mt-14 grid gap-3 md:grid-cols-3">
@@ -166,9 +164,9 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 sm:py-28 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <h2 className="font-display text-[2.4rem] leading-[1.1] text-white sm:text-[3.2rem]">
-              Engineered on our shop floor,
+              The details that make
               <br />
-              <em>designed for your kitchen.</em>
+              <em>a range yours.</em>
             </h2>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-white/80">
               Every ASVA chimney is cut, bent, welded and powder-coated in our own Sonipat plant, then tested for suction and noise before it leaves.
@@ -330,12 +328,12 @@ export default function Home() {
             </div>
           </Reveal>
           <Reveal delay={150} className="lg:col-span-5">
-            <Eyebrow light>Private-label partnership</Eyebrow>
+            <Eyebrow light>Third-party manufacturing</Eyebrow>
             <h2 className="mt-6 font-display text-4xl leading-[1.05] text-balance sm:text-5xl">
               Your name out front. <span className="italic text-saffron">A capable partner behind it.</span>
             </h2>
             <p className="mt-6 text-lg leading-relaxed text-white/70">
-              A private-label range should belong to the brand selling it. We work behind the scenes to help translate your product direction into kitchen chimneys with a consistent look and a clear market fit.
+              We manufacture the range, but it belongs to the brand selling it. We work behind the scenes to help translate your product direction into kitchen chimneys with a consistent look and a clear market fit.
             </p>
             <p className="mt-5 text-lg font-semibold text-saffron">From your brief to your brand.</p>
             <div className="mt-8">

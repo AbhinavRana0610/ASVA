@@ -145,7 +145,7 @@ export default function EnquiryPopup() {
                   <select name="interest" defaultValue="Kitchen chimneys" className={field}>
                     <option>Kitchen chimneys</option>
                     <option>Vacuum cleaners</option>
-                    <option>OEM / private-label manufacturing</option>
+                    <option>OEM / third-party manufacturing</option>
                     <option>Dealership / distribution</option>
                     <option>Price list &amp; catalogue</option>
                   </select>

@@ -233,7 +233,7 @@ h1 .italic, h2 .italic, h3 .italic,
   .parallax-img { animation: parallax linear both; animation-timeline: view(); }
 }
 
-/* White-labelling band above the footer: saffron with a light sweep passing over it. */
+/* Third-party manufacturing band above the footer: saffron with a light sweep passing over it. */
 .promo-band {
   background: linear-gradient(90deg, #f59e1b, var(--color-saffron) 30%, #ffd28a 50%, var(--color-saffron) 70%, #f59e1b);
   box-shadow: 0 6px 20px -8px rgb(12 36 33 / 0.45);

@@ -70,7 +70,7 @@ export default function ContactForm() {
         <span className="mb-2 block text-sm font-semibold text-forest-900">I&apos;m interested in</span>
         <select name="interest" className={field} defaultValue="Product enquiry">
           <option>Product enquiry</option>
-          <option>OEM / private-label manufacturing</option>
+          <option>OEM / third-party manufacturing</option>
           <option>Dealership / distribution</option>
           <option>Price list & catalogue</option>
           <option>After-sales support</option>

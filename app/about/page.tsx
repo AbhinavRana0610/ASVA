@@ -57,7 +57,7 @@ export default function AboutPage() {
             <Reveal>
               <Heading eyebrow="Our role" title="A considered partner for the range you want to build." />
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-forest-950/70">
-                We are a white-label kitchen chimney manufacturing partner, helping businesses develop product ranges they can bring to market under their own brands.
+                We are a third-party kitchen chimney manufacturer, helping businesses develop product ranges they can bring to market under their own brands.
               </p>
             </Reveal>
             <ul className="mt-10 space-y-5">

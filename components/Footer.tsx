@@ -5,7 +5,7 @@ import { company, nav, series, seriesHref } from "@/lib/data";
 export default function Footer() {
   return (
     <footer className="text-white">
-      {/* White-labelling / manufacturing call-out, shown above the footer on every page */}
+      {/* Third-party manufacturing call-out, shown above the footer on every page */}
       <section className="promo-band relative overflow-hidden text-forest-950">
         <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 py-7 sm:px-6 sm:py-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -17,7 +17,7 @@ export default function Footer() {
               For brands &amp; businesses
             </p>
             <h2 className="mt-2 font-display text-2xl leading-tight text-balance sm:text-3xl">
-              Contact for <em className="not-italic text-forest">White Labelling</em> and <em className="not-italic text-forest">Manufacturing</em>
+              Contact us for <em className="not-italic text-forest">Third-Party Manufacturing</em>
             </h2>
           </div>
           <Link
