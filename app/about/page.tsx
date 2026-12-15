@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutQuotes, clients, company, facility, fanair, mission } from "@/lib/data";
+import { aboutQuotes, clients, facility, fanair, mission } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -32,7 +32,7 @@ export default function AboutPage() {
             Behind your brand. <span className="italic text-saffron">Beside your vision.</span>
           </>
         }
-        text={company.intro}
+        text="We work with brands, distributors, and retailers to shape kitchen chimney collections made for their own customers, identity, and ambitions."
       />
 
       {/* Story */}
