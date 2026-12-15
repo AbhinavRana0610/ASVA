@@ -18,6 +18,8 @@ export type HeroSlide = {
   eyebrow?: string;
   title: string;
   accent: string;
+  /** Small bracketed note after the title, e.g. "Upcoming Product". */
+  tag?: string;
   text: string;
   cta: string;
   href: string;
@@ -70,13 +72,25 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 {s.eyebrow}
               </p>
             )}
-            <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title} ${s.accent}`.trim()}>
+            <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title} ${s.accent}${s.tag ? ` (${s.tag})` : ""}`.trim()}>
               {[...s.title.split(" ").map((w) => ({ w, em: false })), ...s.accent.split(" ").map((w) => ({ w, em: true }))].filter((part) => part.w).map((part, wi) => (
                 <span key={wi} aria-hidden className="word-mask">
                   <span style={{ "--d": `${250 + wi * 110}ms` } as CSSProperties}>{part.em ? <em>{part.w}</em> : part.w}</span>
                   {" "}
                 </span>
               ))}
+              {s.tag && (
+                <span aria-hidden className="-mt-1 block text-base leading-tight sm:-mt-2 sm:text-2xl">
+                  <span className="word-mask">
+                    <span
+                      style={{ "--d": `${250 + `${s.title} ${s.accent}`.trim().split(" ").length * 110}ms` } as CSSProperties}
+                      className="font-sans font-semibold tracking-normal text-saffron"
+                    >
+                      ({s.tag})
+                    </span>
+                  </span>
+                </span>
+              )}
             </h1>
             <p
               className={`mt-4 max-w-xl text-lg text-white/85 transition-all duration-700 sm:text-xl ${

@@ -29,10 +29,9 @@ import {
 // Everything below comes from the ASVA documents via lib/data.ts.
 
 const heroSlides: HeroSlide[] = [
-  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "T-Slim", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", text: "Manufacturing smart chimneys for brands ready to lead the market.", cta: "See what's next", href: "/#upcoming" },
-  { img: "/images/banner/banner-3-wifi-touch-chimney.avif", title: "Wi-Fi & Voice", accent: "Control", text: "The kitchen chimney manufacturer that makes room for the sizzle and gives smoke a way out.", cta: "See what's next", href: "/#upcoming" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Wet & Dry", accent: "Vacuum Cleaners", text: "Spilled chai or Diwali dust, one machine handles both.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Chimneys", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Vacuum Cleaners", accent: "", text: "Build a vacuum cleaner range that carries your name. ASVA helps brands and distributors shape the product, the branding, and the box it arrives in.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", tag: "Upcoming Product", text: "Let's build what's next for your brand: a smart, Android-powered chimney made to carry your name.", cta: "See what's next", href: "/#upcoming" },
 ];
 
 const tabAccent: Record<string, string> = {
