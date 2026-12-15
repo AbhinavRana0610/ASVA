@@ -29,7 +29,7 @@ export default function AboutPage() {
         eyebrow="About ASVA India LLP"
         title={
           <>
-            Elevating every <span className="italic text-saffron">kitchen</span> experience.
+            Behind your brand. <span className="italic text-saffron">Beside your vision.</span>
           </>
         }
         text={company.intro}
