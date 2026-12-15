@@ -130,6 +130,9 @@ export default function Home() {
             <h2 className="max-w-2xl font-display text-[2.4rem] leading-[1.1] text-white/75 sm:text-[3.4rem]">
               A range with <em className="text-white">room to grow.</em>
             </h2>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
+              Explore chimney and vacuum cleaner styles that can form the foundation of your own collection. Final options are discussed around your brief.
+            </p>
           </Reveal>
           <div className="mt-14 grid gap-3 md:grid-cols-3">
             {help.map((h, i) => (
