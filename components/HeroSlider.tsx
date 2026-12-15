@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useState, type CSSProperties } from "react";
 import { Arrow } from "./ui";
 
 const smoke = [
@@ -72,12 +72,19 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 {s.eyebrow}
               </p>
             )}
-            <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title} ${s.accent}${s.tag ? ` (${s.tag})` : ""}`.trim()}>
-              {[...s.title.split(" ").map((w) => ({ w, em: false })), ...s.accent.split(" ").map((w) => ({ w, em: true }))].filter((part) => part.w).map((part, wi) => (
-                <span key={wi} aria-hidden className="word-mask">
+            <h1 className="font-display text-[2.8rem] leading-[1.05] tracking-tight sm:text-7xl" aria-label={`${s.title.replace(/\n/g, " ")} ${s.accent}${s.tag ? ` (${s.tag})` : ""}`.trim()}>
+              {[
+                // A "\n" in the title starts a new line; br marks the first word of each later line.
+                ...s.title.split("\n").flatMap((line, li) => line.split(" ").filter(Boolean).map((w, j) => ({ w, em: false, br: li > 0 && j === 0 }))),
+                ...s.accent.split(" ").filter(Boolean).map((w) => ({ w, em: true, br: false })),
+              ].map((part, wi) => (
+                <Fragment key={wi}>
+                {part.br && <br />}
+                <span aria-hidden className="word-mask">
                   <span style={{ "--d": `${250 + wi * 110}ms` } as CSSProperties}>{part.em ? <em>{part.w}</em> : part.w}</span>
                   {" "}
                 </span>
+                </Fragment>
               ))}
               {s.tag && (
                 <span aria-hidden className="-mt-1 block text-base leading-tight sm:-mt-2 sm:text-2xl">
@@ -118,6 +125,16 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         {smoke.map((p, i) => (
           <span key={i} className="smoke" style={{ left: p.left, "--t": p.t, "--delay": p.delay, "--x": p.x, "--o": p.o } as CSSProperties} />
         ))}
+      </div>
+
+      {/* Brand note, bottom right on every slide (desktop only, so it never covers the slide text).
+          Below 1440px it moves left to clear the fixed WhatsApp / call / email buttons. */}
+      {/* bottom-32 matches the slide text's pb-32, so the box's bottom edge lines up with the CTA button. */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-32 mx-auto hidden max-w-7xl px-6 lg:block">
+        <div className="ml-auto w-64 border-l-4 border-saffron bg-forest-950/90 px-6 py-5 text-white shadow-xl backdrop-blur-sm lg:mr-20 min-[1440px]:mr-0">
+          <p className="font-display text-2xl leading-snug">Your name, out front.</p>
+          <p className="mt-2 text-xs font-bold uppercase leading-relaxed tracking-[0.14em] text-saffron">A manufacturing partnership behind it.</p>
+        </div>
       </div>
 
       {/* Progress bars */}

@@ -21,10 +21,11 @@ export default function ContactPage() {
     <>
       <PageHero
         img="/images/banner/Gemini_Generated_Image_kkx5vskkx5vskkx5_clean.png"
+        darkOverlay
         eyebrow="Contact Us"
         title={
           <>
-            Let&apos;s talk <span className="italic text-saffron">chimneys.</span>
+            Let&apos;s talk <span className="italic text-saffron">and build.</span>
           </>
         }
         text="Product enquiries, OEM manufacturing, dealership, after-sales support or third-party manufacturing — Our team is ready to help."

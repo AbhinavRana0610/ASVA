@@ -1,34 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
 import { company, nav, series, seriesHref } from "@/lib/data";
+import CalloutHeading from "./CalloutHeading";
 
 export default function Footer() {
   return (
     <footer className="text-white">
-      {/* Third-party manufacturing call-out, shown above the footer on every page */}
-      <section className="promo-band relative overflow-hidden text-forest-950">
-        <div className="relative mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 py-7 sm:px-6 sm:py-8 lg:flex-row lg:items-center lg:justify-between">
+      {/* Partnership call-out, shown above the footer on every page */}
+      <section className="bg-saffron text-forest-950">
+        <div className="mx-auto flex max-w-7xl flex-col items-start gap-6 px-4 py-10 sm:px-6 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.18em] text-forest">
-              <span className="relative flex h-2 w-2" aria-hidden>
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-forest" />
-              </span>
-              For brands &amp; businesses
+            <p className="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.22em] text-forest">
+              <span className="h-px w-9 bg-forest" aria-hidden />
+              Start a partnership
             </p>
-            <h2 className="mt-2 font-display text-2xl leading-tight text-balance sm:text-3xl">
-              Contact us for <em className="not-italic text-forest">Third-Party Manufacturing</em>
+            <h2 className="mt-3 max-w-3xl font-display text-3xl leading-[1.1] text-balance sm:text-4xl">
+              <CalloutHeading />
             </h2>
+            <p className="mt-3 text-base text-forest-950/75 sm:text-lg">Tell us what you have in mind for your product range.</p>
           </div>
-          <Link
-            href="/contact"
-            className="group inline-flex shrink-0 items-center gap-3 bg-forest-950 px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-white shadow-xl shadow-forest-950/25 transition-colors hover:bg-forest"
+          <a
+            href={`mailto:${company.email}`}
+            className="group inline-flex shrink-0 items-center gap-6 bg-forest-950 px-7 py-4 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-forest"
           >
-            Enquire now
-            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden>
-              <path d="M4 10h12m0 0-5-5m5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            Email ASVA
+            <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden>
+              <path d="M6 14 14 6m0 0H7m7 0v7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-          </Link>
+          </a>
         </div>
       </section>
 

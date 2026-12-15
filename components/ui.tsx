@@ -101,6 +101,7 @@ export function PageHero({
   children,
   aside,
   img,
+  darkOverlay,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -110,6 +111,8 @@ export function PageHero({
   aside?: ReactNode;
   /** Optional background image; its left side should be dark enough for the text. */
   img?: string;
+  /** Darker tint over a busy, bright background image so the text stays readable. */
+  darkOverlay?: boolean;
 }) {
   const copy = (
     <>
@@ -124,7 +127,13 @@ export function PageHero({
       {img && (
         <>
           <Image src={img} alt="" fill priority sizes="100vw" className="object-cover object-right" />
-          <div className="absolute inset-0 bg-gradient-to-r from-forest-950/85 via-forest-950/40 to-transparent lg:from-forest-950/40 lg:via-transparent" />
+          <div
+            className={`absolute inset-0 bg-gradient-to-r ${
+              darkOverlay
+                ? "from-forest-950/90 via-forest-950/65 to-forest-950/25 lg:from-forest-950/85 lg:via-forest-950/55 lg:to-forest-950/10"
+                : "from-forest-950/85 via-forest-950/40 to-transparent lg:from-forest-950/40 lg:via-transparent"
+            }`}
+          />
         </>
       )}
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">

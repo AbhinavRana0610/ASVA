@@ -15,7 +15,6 @@ import {
   clientLogos,
   facility,
   features,
-  mission,
   newLaunches,
   seriesHref,
   seriesStats,
@@ -29,9 +28,16 @@ import {
 // Everything below comes from the ASVA documents via lib/data.ts.
 
 const heroSlides: HeroSlide[] = [
-  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Chimneys", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Vacuum Cleaners", accent: "", text: "Build a vacuum cleaner range that carries your name. ASVA helps brands and distributors shape the product, the branding, and the box it arrives in.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
-  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Android", accent: "Chimney", tag: "Upcoming Product", text: "Let's build what's next for your brand: a smart, Android-powered chimney made to carry your name.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a vacuum cleaner range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", tag: "Upcoming Product", text: "Create an Android chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
+];
+
+const processSteps = [
+  { stage: "Discover", title: "Share your brief", text: "Tell us about your brand, customers, preferred styles, and product goals." },
+  { stage: "Define", title: "Shape the range", text: "Discuss appropriate formats, specifications, customization, and positioning." },
+  { stage: "Align", title: "Make it yours", text: "Consider finishes, branding applications, and packaging as one cohesive presentation." },
+  { stage: "Plan", title: "Prepare to produce", text: "Align on the agreed details, quality expectations, and next production steps." },
 ];
 
 const tabAccent: Record<string, string> = {
@@ -128,7 +134,7 @@ export default function Home() {
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <h2 className="max-w-2xl font-display text-[2.4rem] leading-[1.1] text-white/75 sm:text-[3.4rem]">
-              A range with <em className="text-white">room to grow.</em>
+              From your brief <em className="text-white">to your brand.</em>
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
               Explore chimney and vacuum cleaner styles that can form the foundation of your own collection. Final options are discussed around your brief.
@@ -278,7 +284,7 @@ export default function Home() {
           <Reveal>
             <Eyebrow>Manufacturing facility</Eyebrow>
             <h2 className="mt-4 max-w-3xl font-display text-[2.2rem] leading-tight text-forest-950 text-balance sm:text-[3rem]">
-              From sheet metal to finished chimney, <em className="text-forest">under one roof.</em>
+              From sheet metal to finished product, <em className="text-forest">under one roof.</em>
             </h2>
           </Reveal>
           <div className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
@@ -337,7 +343,6 @@ export default function Home() {
             <p className="mt-6 text-lg leading-relaxed text-white/70">
               We manufacture the range, but it belongs to the brand selling it. We work behind the scenes to help translate your product direction into kitchen chimneys with a consistent look and a clear market fit.
             </p>
-            <p className="mt-5 text-lg font-semibold text-saffron">From your brief to your brand.</p>
             <div className="mt-8">
               <Button href="/about">Our story</Button>
             </div>
@@ -389,38 +394,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ------------------------------------------------ MISSION (catalogue p.3) */}
-      <section className="grid lg:grid-cols-2">
-        <Reveal variant="unveil" className="relative min-h-[324px] overflow-hidden bg-forest-950 lg:min-h-[504px]">
-          <Image src="/images/banner/banner-3-wifi-touch-chimney.avif" alt="ASVA chimney clearing steam above a gas hob in a modern kitchen" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/20 to-transparent" />
-          <div className="unveil-text absolute right-0 bottom-0 left-0 px-4 pb-10 sm:px-12 lg:pl-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">ASVA India LLP</p>
-            <h2 className="mt-3 font-display text-[2.6rem] leading-[1.05] text-white sm:text-[3.6rem]">
-              Our <em className="text-saffron">Mission</em>
-            </h2>
-          </div>
-        </Reveal>
-        <div className="bg-white px-4 py-16 sm:px-12 sm:py-20 lg:py-[46px] lg:pr-[max(1.5rem,calc((100vw-80rem)/2+1.5rem))]">
-          <Reveal>
-            <p className="max-w-lg leading-relaxed text-forest-950/70">
-              Driven by innovation and customer satisfaction, we help families create cleaner, healthier and more comfortable cooking spaces.
+      {/* ------------------------------------------------ PARTNERSHIP PROCESS */}
+      <section className="bg-white py-16 sm:py-24">
+        {/* Heading and the four steps on the left, a photo on the right (stacked on phones). */}
+        <div className="mx-auto grid max-w-[72rem] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <Heading
+                eyebrow="The partnership process"
+                size="sm"
+                title={<>From your brief to a <em>production plan.</em></>}
+                text="Every project has its own requirements. These stages provide a practical starting point for working together."
+              />
+            </Reveal>
+            <ol className="mt-8 grid gap-3 sm:grid-cols-2">
+              {processSteps.map((step, i) => (
+                <Reveal as="li" key={step.title} delay={i * 100} className="flex h-full flex-col border-t-4 border-forest bg-mint p-5">
+                  <p className="text-xs font-bold tracking-[0.08em] text-saffron-600">
+                    {String(i + 1).padStart(2, "0")} / {step.stage}
+                  </p>
+                  <h3 className="mt-3 font-display text-[1.35rem] leading-tight text-forest-950">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-forest-950/70">{step.text}</p>
+                </Reveal>
+              ))}
+            </ol>
+            <p className="mt-6 text-[13px] text-forest-950/60">
+              Product configurations, customization options, and project terms are discussed directly for each enquiry.
             </p>
-          </Reveal>
-          <ol className="mt-8 space-y-3">
-            {mission.map((m, i) => (
-              <Reveal key={m} as="li" delay={i * 80} variant="right">
-                <div className="group flex items-center gap-5 bg-forest px-5 py-4 text-white transition-colors duration-300 hover:bg-forest-700">
-                  <span className="w-8 shrink-0 text-lg font-bold text-saffron">0{i + 1}</span>
-                  <span className="text-lg transition-transform duration-300 group-hover:translate-x-1 sm:text-xl">{m}</span>
-                </div>
-              </Reveal>
-            ))}
-          </ol>
-          <Reveal delay={450} className="mt-10">
-            <Button href="/about" variant="tan">
-              About ASVA
-            </Button>
+          </div>
+          <Reveal delay={150} variant="clip" className="relative min-h-[320px] overflow-hidden lg:col-span-5">
+            <Image
+              src="/images/team/Modern-Kitchen-Hood-Assembly-Line.png"
+              alt="Kitchen chimneys on the ASVA assembly line"
+              fill
+              // The landscape photo is cropped into a tall box, so it renders about 1.8x the box height wide.
+              sizes="(min-width:1024px) 1400px, 100vw"
+              className="object-cover"
+            />
           </Reveal>
         </div>
       </section>

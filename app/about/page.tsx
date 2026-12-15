@@ -26,6 +26,7 @@ export default function AboutPage() {
     <>
       <PageHero
         img="/images/banner/Gemini_Generated_Image_8l0lec8l0lec8l0l_clean.png"
+        darkOverlay
         eyebrow="About ASVA India LLP"
         title={
           <>
