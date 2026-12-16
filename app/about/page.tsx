@@ -27,6 +27,7 @@ export default function AboutPage() {
       <PageHero
         img="/images/banner/Gemini_Generated_Image_8l0lec8l0lec8l0l_clean.png"
         darkOverlay
+        tall
         eyebrow="About ASVA India LLP"
         title={
           <>
@@ -37,12 +38,13 @@ export default function AboutPage() {
       />
 
       {/* Story */}
-      <section className="py-24 sm:py-32">
-        {/* Plant photo left; heading, one-line lead and three short points right */}
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
+      <section className="py-[67px] sm:py-[90px]">
+        {/* Plant photo left; heading, one-line lead and three short points right.
+            On desktop the photo stretches to the text column's height, so both sides start and end together. */}
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-16">
           <Reveal variant="clip" className="lg:col-span-6">
-            <div className="relative">
-              <div className="relative aspect-[4/3] overflow-hidden bg-mint">
+            <div className="relative h-full">
+              <div className="relative aspect-[4/3] h-full overflow-hidden bg-mint lg:aspect-auto">
                 <Image src="/images/company/factory.avif" alt="ASVA manufacturing plant, Barhi, Sonipat" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover object-[50%_40%]" />
               </div>
               <div className="absolute right-0 bottom-0 bg-forest px-6 py-5 text-white sm:px-8 sm:py-6">
@@ -54,9 +56,9 @@ export default function AboutPage() {
             </div>
           </Reveal>
 
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 lg:self-center">
             <Reveal>
-              <Heading eyebrow="Our role" title="A considered partner for the range you want to build." />
+              <Heading eyebrow="Our role" size="sm" title="A considered partner for the range you want to build." />
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-forest-950/70">
                 We are a third-party kitchen chimney manufacturer, helping businesses develop product ranges they can bring to market under their own brands.
               </p>
@@ -107,9 +109,10 @@ export default function AboutPage() {
       </section>
 
       {/* Why: installation photo on the left, heading + feature grid on the right */}
-      <section className="py-24 sm:py-32">
-        {/* Columns stretch to equal height; the photo fills its column and carries the quote. */}
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-14">
+      <section className="py-[86px] sm:py-[115px]">
+        {/* Columns stretch to equal height; the photo fills its column and carries the quote.
+            On desktop the whole block is drawn at 90% size so it fits on one screen. */}
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-14 lg:[zoom:0.9]">
           <Reveal variant="zoom" className="lg:col-span-6">
             <div className="relative isolate flex aspect-[4/5] h-full flex-col justify-end overflow-hidden rounded-3xl bg-forest-950 p-6 sm:aspect-[4/3] sm:p-8 lg:aspect-auto lg:min-h-[520px]">
               <Image
@@ -182,8 +185,9 @@ export default function AboutPage() {
       {/* Facility */}
       <section className="py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          {/* Two equal-height columns: details left, stats right (the hero stat stretches to fill). */}
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-12">
+          {/* Two equal-height columns: details left, stats right (the hero stat stretches to fill).
+              The photo row below uses the same two columns and gap, so every edge lines up. */}
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-8">
             <Reveal className="flex flex-col justify-center">
               <Heading eyebrow="Manufacturing facility" title={facility.location} />
               <ul className="mt-10 grid gap-x-6 gap-y-4 sm:grid-cols-2">
@@ -222,12 +226,12 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <Reveal delay={150}>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:col-span-2 md:aspect-auto">
-                <Image src="/images/company/factory-floor.avif" alt="Manufacturing shop floor with production machinery" fill sizes="(min-width:768px) 66vw, 100vw" className="object-cover" />
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:gap-8">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-[16/10]">
+                <Image src="/images/company/factory-floor.avif" alt="Manufacturing shop floor with production machinery" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
               </div>
-              <div className="relative aspect-square overflow-hidden rounded-3xl">
-                <Image src="/images/facility/assembly-line.avif" alt="Chimney assembly line" fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl md:aspect-[16/10]">
+                <Image src="/images/facility/assembly-line.avif" alt="Chimney assembly line" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
               </div>
             </div>
           </Reveal>
@@ -240,7 +244,7 @@ export default function AboutPage() {
           <Reveal>
             <div className="overflow-hidden rounded-sm bg-mint ring-1 ring-forest/10">
               <div className="relative aspect-[16/5] w-full bg-white">
-                <Image src="/images/company/fanair.avif" alt="FanAir manufacturing unit" fill sizes="100vw" className="object-cover" />
+                <Image src="/images/company/fanair-hd.avif" alt="FanAir manufacturing unit" fill sizes="100vw" className="object-cover" />
               </div>
               <div className="grid gap-8 p-8 sm:p-12 lg:grid-cols-3">
                 <div className="lg:col-span-1">
@@ -279,7 +283,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={100}>
               <div className="relative mx-auto aspect-[950/819] w-full max-w-lg overflow-hidden rounded-sm bg-white p-4">
-                <Image src="/images/clients/clients.avif" alt={`Client brands: ${clients.join(", ")}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-contain p-4" />
+                <Image src="/images/clients/clients-v2.avif" alt={`Client brands: ${clients.join(", ")}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-contain p-4" />
               </div>
             </Reveal>
           </div>

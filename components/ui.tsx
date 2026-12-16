@@ -102,6 +102,7 @@ export function PageHero({
   aside,
   img,
   darkOverlay,
+  tall,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -113,6 +114,8 @@ export function PageHero({
   img?: string;
   /** Darker tint over a busy, bright background image so the text stays readable. */
   darkOverlay?: boolean;
+  /** Fills the whole screen, so the next section only appears on scroll. Text is centred below the header. */
+  tall?: boolean;
 }) {
   const copy = (
     <>
@@ -123,7 +126,7 @@ export function PageHero({
     </>
   );
   return (
-    <section className="relative overflow-hidden bg-forest-950 pt-40 pb-20 text-white sm:pt-48 sm:pb-28">
+    <section className={`relative overflow-hidden bg-forest-950 text-white ${tall ? "flex min-h-[100svh] flex-col justify-center pt-[140px] pb-20 sm:pt-[160px]" : "pt-40 pb-20 sm:pt-48 sm:pb-28"}`}>
       {img && (
         <>
           <Image src={img} alt="" fill priority sizes="100vw" className="object-cover object-right" />
@@ -136,7 +139,7 @@ export function PageHero({
           />
         </>
       )}
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6">
         {aside ? (
           <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-7">{copy}</div>

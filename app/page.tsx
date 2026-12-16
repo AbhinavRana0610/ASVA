@@ -130,7 +130,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ CATEGORIES */}
-      <section className="bg-forest-950 pt-20 pb-20 text-white sm:pt-28">
+      <section className="bg-forest-950 py-20 text-white">
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <h2 className="max-w-2xl font-display text-[2.4rem] leading-[1.1] text-white/75 sm:text-[3.4rem]">
@@ -201,7 +201,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ FEATURED */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-[90px]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <ProductRail
             heading={
@@ -252,7 +252,8 @@ export default function Home() {
       <SeriesTabs tabs={seriesTabs} />
 
       {/* ------------------------------------------------ NEW LAUNCHES */}
-      <section className="bg-mint py-20 sm:py-28">
+      {/* On desktop every other card drops 40px, eating into the bottom space, so the top is 40px less to match. */}
+      <section className="bg-mint py-20 sm:py-28 lg:pt-[72px]">
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <h2 className="text-center font-display text-[2.2rem] leading-tight text-forest-950 sm:text-[3rem]">
@@ -279,7 +280,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ FACILITY */}
-      <section className="py-20 sm:py-28">
+      <section className="py-16 sm:py-[90px]">
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <Eyebrow>Manufacturing facility</Eyebrow>
@@ -318,7 +319,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ FACTORY FILM */}
-      <section className="bg-forest-950 py-20 text-white sm:py-28">
+      <section className="bg-forest-950 py-[45px] text-white sm:py-[62px]">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16">
           <Reveal variant="clip" className="lg:col-span-7">
             <div className="relative aspect-video overflow-hidden bg-forest-900 shadow-2xl shadow-black/40">
@@ -351,7 +352,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ LEGACY + CLIENTS */}
-      <section className="overflow-hidden bg-mint py-20 sm:py-28">
+      <section className="overflow-hidden bg-mint py-10 sm:py-14">
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-2">
           <Reveal variant="left">
             <h2 className="font-display text-[2.4rem] leading-[1.1] text-forest-950 sm:text-[3.2rem]">
@@ -364,9 +365,10 @@ export default function Home() {
             </p>
             <div className="mt-10 border-t border-forest-950/15 pt-8">
               <p className="font-display text-2xl text-forest-950">Our manufacturing, <em className="text-forest">your branding</em></p>
-              <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-6">
+              {/* All logos stay on one line; each may shrink (keeping its shape) to fit. */}
+              <div className="mt-6 flex flex-nowrap items-center justify-between gap-x-3 sm:gap-x-5">
                 {clientLogos.map((c) => (
-                  <Image key={c.name} src={c.src} alt={`${c.name} logo`} width={c.w} height={c.hgt} style={{ height: c.h * 0.6 }} className="w-auto object-contain" />
+                  <Image key={c.name} src={c.src} alt={`${c.name} logo`} width={c.w} height={c.hgt} style={{ height: c.h * 0.6 }} className="w-auto min-w-0 shrink object-contain" />
                 ))}
               </div>
             </div>
@@ -395,9 +397,10 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ PARTNERSHIP PROCESS */}
-      <section className="bg-white py-16 sm:py-24">
-        {/* Heading and the four steps on the left, a photo on the right (stacked on phones). */}
-        <div className="mx-auto grid max-w-[72rem] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-12">
+      <section className="bg-white py-[58px] sm:py-[86px]">
+        {/* Heading and the four steps on the left, a photo on the right (stacked on phones).
+            On desktop the whole block is drawn at 90% size (text, cards, photo and width together). */}
+        <div className="mx-auto grid max-w-[72rem] gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:items-stretch lg:gap-12 lg:[zoom:0.9]">
           <div className="lg:col-span-7">
             <Reveal>
               <Heading
@@ -436,7 +439,7 @@ export default function Home() {
       </section>
 
       {/* ------------------------------------------------ UPCOMING */}
-      <section id="upcoming" className="scroll-mt-24 py-20 sm:py-28">
+      <section id="upcoming" className="scroll-mt-24 py-10 sm:py-14">
         <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
           <Reveal>
             <Heading title={<>The upcoming <em>collection</em></>} text="Smart, connected chimneys and a new family of kitchen and cleaning appliances." />

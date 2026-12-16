@@ -30,7 +30,7 @@ export default function SeriesTabs({ tabs }: { tabs: SeriesTab[] }) {
   const t = tabs[index];
 
   return (
-    <section className="bg-forest-950 py-20 text-white sm:py-24" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <section className="bg-forest-950 py-16 text-white sm:py-[77px]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="mx-auto max-w-[72rem] px-4 sm:px-6">
         <div role="tablist" aria-label="Chimney series" className="no-scrollbar -mx-4 flex gap-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           {tabs.map((tab, i) => (
@@ -71,8 +71,8 @@ export default function SeriesTabs({ tabs }: { tabs: SeriesTab[] }) {
             <p className="mt-6 text-lg leading-relaxed text-white/75">{t.blurb}</p>
             <dl className="mt-8 grid grid-cols-2 gap-px bg-white/10">
               {t.facts.map(([v, l]) => (
-                <div key={l} className="bg-forest-950 py-4 pr-4">
-                  <dt className="text-2xl text-white">{v}</dt>
+                <div key={l} className="bg-forest-950 px-2 py-4 text-center">
+                  <dt className="whitespace-nowrap text-xl text-white sm:text-2xl">{v}</dt>
                   <dd className="mt-1 text-xs uppercase tracking-[0.14em] text-white/50">{l}</dd>
                 </div>
               ))}

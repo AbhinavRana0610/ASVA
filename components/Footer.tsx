@@ -35,7 +35,7 @@ export default function Footer() {
       <section className="bg-forest-950">
         <div className="mx-auto max-w-7xl px-4 pt-20 pb-10 sm:px-6">
           <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-4">
               <Image src="/images/brand/logo-white.avif" alt="ASVA" width={464} height={136} className="h-9 w-auto" />
               <p className="mt-8 font-display text-3xl leading-tight text-white/75 sm:text-4xl">
                 Elevating every
@@ -66,10 +66,11 @@ export default function Footer() {
               ))}
             </ul>
 
-            <ul className="space-y-4 lg:col-span-2 lg:border-l lg:border-white/10 lg:pl-8">
+            {/* Three columns wide so even "BLDC Motor Series" stays on one line. */}
+            <ul className="space-y-4 lg:col-span-3 lg:border-l lg:border-white/10 lg:pl-8">
               {series.map((s) => (
                 <li key={s.id}>
-                  <Link href={seriesHref(s.id)} className="accent text-xl text-white/85 transition hover:text-white">
+                  <Link href={seriesHref(s.id)} className="accent whitespace-nowrap text-xl text-white/85 transition hover:text-white">
                     {s.name}
                   </Link>
                 </li>
