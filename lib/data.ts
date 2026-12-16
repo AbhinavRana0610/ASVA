@@ -27,16 +27,20 @@ export const aboutLong = [
   "Driven by innovation and customer satisfaction, ASVA INDIA LLP continues to set new benchmarks in kitchen ventilation solutions, helping families create cleaner, healthier, and more comfortable cooking spaces.",
 ];
 
-// About page "Mission & Vision" (client copy, Dec 2026).
+// About page "Mission & Vision" (client copy, Dec 2026). `keys` are phrases taken from each statement.
 export const missionVision = [
   {
     label: "Our Mission",
     word: "Mission",
+    when: "Today",
+    keys: ["End-to-end R&D", "Zero-defect quality", "Scalable precision"],
     text: "Designing and manufacturing high-performance kitchen and home appliances with end-to-end R&D, zero-defect quality, and scalable precision for trusted brands.",
   },
   {
     label: "Our Vision",
     word: "Vision",
+    when: "Tomorrow",
+    keys: ["Sustainable", "Energy-efficient", "Smart automation", "Brand partnerships"],
     text: "To lead the future of sustainable, energy-efficient home appliance manufacturing through smart automation, zero-defect quality, and enduring brand partnerships.",
   },
 ];

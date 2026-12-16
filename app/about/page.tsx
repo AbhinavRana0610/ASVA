@@ -84,23 +84,38 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission & Vision: minimal, text only. Two columns on white, mission left and vision right,
-          split by a thin vertical rule (a horizontal one when stacked on phones). */}
-      <section className="border-y border-forest-950/10 bg-white py-16 sm:py-24">
-        <div className="mx-auto grid max-w-7xl px-4 sm:px-6 lg:grid-cols-2">
-          {missionVision.map((m, i) => (
-            <Reveal
-              key={m.label}
-              delay={i * 150}
-              className={i === 0 ? "pb-12 lg:pr-16 lg:pb-0" : "border-t border-forest-950/10 pt-12 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16"}
-            >
-              <h2 className="font-display text-[2.4rem] leading-[1.1] text-forest-950 sm:text-[3.2rem]">
-                Our <em className="text-forest">{m.word}</em>
-              </h2>
-              <span className="mt-6 block h-0.5 w-12 bg-saffron" />
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-forest-950/70 text-pretty sm:text-xl">{m.text}</p>
-            </Reveal>
-          ))}
+      {/* Mission & Vision as "today → tomorrow": one panel, mission on white (left) and vision on deep
+          green (right), joined by a saffron arrow on the seam. Key phrases from each statement sit
+          below it as tags. On phones the halves simply stack (the arrow is desktop only). */}
+      <section className="bg-mint py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <Reveal>
+            <div className="relative grid overflow-hidden shadow-xl ring-1 ring-forest/10 lg:grid-cols-2">
+              {missionVision.map((m, i) => {
+                const dark = i === 1;
+                return (
+                  <div key={m.label} className={`flex flex-col p-8 sm:p-12 lg:p-16 ${dark ? "bg-forest-950 text-white lg:pl-20" : "bg-white text-forest-950 lg:pr-20"}`}>
+                    <span className={`self-start px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] ${dark ? "bg-saffron text-forest-950" : "bg-forest text-white"}`}>{m.when}</span>
+                    <h2 className="mt-6 font-display text-[2.4rem] leading-[1.1] sm:text-[3rem]">
+                      Our <span className={dark ? "text-saffron" : "text-forest"}>{m.word}</span>
+                    </h2>
+                    <p className={`mt-5 text-lg leading-relaxed text-pretty sm:text-xl ${dark ? "text-white/75" : "text-forest-950/70"}`}>{m.text}</p>
+                    <ul className="mt-8 flex flex-wrap gap-2">
+                      {m.keys.map((k) => (
+                        <li key={k} className={`px-3 py-1.5 text-sm ${dark ? "bg-white/10 text-white/90" : "bg-mint text-forest-900"}`}>
+                          {k}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+              {/* The arrow on the seam between the halves. */}
+              <span aria-hidden className="absolute top-1/2 left-1/2 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-saffron text-forest-950 shadow-lg ring-8 ring-white/70 lg:flex">
+                <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </span>
+            </div>
+          </Reveal>
         </div>
       </section>
 
