@@ -85,8 +85,7 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision as "today → tomorrow": one panel, mission on white (left) and vision on deep
-          green (right), joined by a saffron arrow on the seam. Key phrases from each statement sit
-          below it as tags. On phones the halves simply stack (the arrow is desktop only). */}
+          green (right), joined by a saffron arrow on the seam. On phones the halves simply stack (the arrow is desktop only). */}
       <section className="bg-mint py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal>
@@ -100,13 +99,6 @@ export default function AboutPage() {
                       Our <span className={dark ? "text-saffron" : "text-forest"}>{m.word}</span>
                     </h2>
                     <p className={`mt-5 text-lg leading-relaxed text-pretty sm:text-xl ${dark ? "text-white/75" : "text-forest-950/70"}`}>{m.text}</p>
-                    <ul className="mt-8 flex flex-wrap gap-2">
-                      {m.keys.map((k) => (
-                        <li key={k} className={`px-3 py-1.5 text-sm ${dark ? "bg-white/10 text-white/90" : "bg-mint text-forest-900"}`}>
-                          {k}
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 );
               })}
