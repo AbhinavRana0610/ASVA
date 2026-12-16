@@ -90,6 +90,14 @@ h1 .italic, h2 .italic, h3 .italic,
   font-style: normal;
 }
 
+/* Elements waiting to slide in sit up to 48px off to the side; on narrow phones that pushed the page
+   wider than the screen and showed a thin white strip on the right until everything had been revealed.
+   `clip` (not `hidden`) trims that overflow without making a scroll container, so sticky headers keep working. */
+html,
+body {
+  overflow-x: clip;
+}
+
 /* Reveal-on-scroll */
 .reveal {
   opacity: 0;
