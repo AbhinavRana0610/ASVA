@@ -27,9 +27,9 @@ import {
 // Everything below comes from the ASVA documents via lib/data.ts.
 
 const heroSlides: HeroSlide[] = [
-  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a vacuum cleaner range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
-  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", tag: "Upcoming Product", text: "Create an Android chimney range that feels unmistakably your own. ASVA works with brands and distributors on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a vacuum cleaner range that feels unmistakably your own. ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", tag: "Upcoming Product", text: "Create an Android chimney range that feels unmistakably your own. ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
 ];
 
 const processSteps = [

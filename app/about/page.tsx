@@ -34,7 +34,7 @@ export default function AboutPage() {
             Behind your brand. <span className="italic text-saffron">Beside your vision.</span>
           </>
         }
-        text="We work with brands, distributors, and retailers to shape kitchen chimney collections made for their own customers, identity, and ambitions."
+        text="We work with brands to shape kitchen chimney collections made for their own customers, identity, and ambitions."
       />
 
       {/* Story */}
@@ -278,7 +278,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal>
-              <Heading light eyebrow="Our clients" title="Behind your brand. Beside your vision." text="We work with brands, distributors, and retailers to shape kitchen chimney collections made for their own customers, identity, and ambitions." />
+              <Heading light eyebrow="Our clients" title="Behind your brand. Beside your vision." text="We work with brands to shape kitchen chimney collections made for their own customers, identity, and ambitions." />
               <PullQuote light className="mt-8">{aboutQuotes[1]}</PullQuote>
               <div className="mt-10">
                 <Button href="/contact">Partner with us</Button>

@@ -186,7 +186,7 @@ export default function VacuumModels({ models, whatsapp }: { models: VacuumModel
               <div className="bg-forest p-6 text-white sm:p-8">
                 <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-saffron">Made in Sonipat</p>
                 <p className="mt-3 text-2xl leading-snug">
-                  Bulk orders, OEM & <em className="text-saffron">dealer enquiries</em>
+                  Bulk orders & <em className="text-saffron">OEM enquiries</em>
                 </p>
                 <ul className="mt-5 space-y-2 text-sm text-white/75">
                   {["Manufactured at our 60,000 sq ft plant", "Tank sizes: 12, 15, 20, 35, 42 L", "Reliable after-sales support"].map((t) => (
