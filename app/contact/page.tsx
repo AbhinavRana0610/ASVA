@@ -28,7 +28,7 @@ export default function ContactPage() {
             Let&apos;s talk <span className="italic text-saffron">and build.</span>
           </>
         }
-        text="Product enquiries, OEM manufacturing, dealership, after-sales support or third-party manufacturing — Our team is ready to help."
+        text="Product enquiries for OEM or third-party manufacturing — Our team is ready to help."
       />
 
       <section className="relative pt-12 pb-12">

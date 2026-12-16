@@ -94,7 +94,7 @@ export default function EnquiryPopup() {
             <Image src="/images/products/bldc-9.avif" alt="" fill sizes="200px" className="object-contain p-6 mix-blend-multiply" />
           </div>
           <ul className="relative mt-auto space-y-2 pt-6 text-sm text-white/75">
-            {["Prices for 60, 75 & 90 cm", "OEM & dealership enquiries", "Reply on WhatsApp"].map((t) => (
+            {["Prices for 60, 75 & 90 cm", "OEM & third-party manufacturing", "Reply on WhatsApp"].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <Icon name="check" className="h-4 w-4 shrink-0 text-saffron" /> {t}
               </li>
@@ -146,7 +146,6 @@ export default function EnquiryPopup() {
                     <option>Kitchen chimneys</option>
                     <option>Vacuum cleaners</option>
                     <option>OEM / third-party manufacturing</option>
-                    <option>Dealership / distribution</option>
                     <option>Price list &amp; catalogue</option>
                   </select>
                 </label>

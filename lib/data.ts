@@ -27,12 +27,18 @@ export const aboutLong = [
   "Driven by innovation and customer satisfaction, ASVA INDIA LLP continues to set new benchmarks in kitchen ventilation solutions, helping families create cleaner, healthier, and more comfortable cooking spaces.",
 ];
 
-export const mission = [
-  "Deliver Superior Quality",
-  "Drive Continuous Innovation",
-  "Enhance Customer Experience",
-  "Promote Healthier Living",
-  "Build Sustainable Growth",
+// About page "Mission & Vision" (client copy, Dec 2026).
+export const missionVision = [
+  {
+    label: "Our Mission",
+    word: "Mission",
+    text: "Designing and manufacturing high-performance kitchen and home appliances with end-to-end R&D, zero-defect quality, and scalable precision for trusted brands.",
+  },
+  {
+    label: "Our Vision",
+    word: "Vision",
+    text: "To lead the future of sustainable, energy-efficient home appliance manufacturing through smart automation, zero-defect quality, and enduring brand partnerships.",
+  },
 ];
 
 export const features = [
@@ -144,11 +150,14 @@ export const upcomingCollection = [
   { name: "Pyramid SS-Mirror", text: "Stainless steel mirror finish", img: "/images/upcoming/pyramid-ss-mirror.avif" },
 ];
 
-export const upcomingProducts = [
-  { name: "Stick-type Vacuum Cleaner", img: "/images/upcoming/stick-vacuum.avif" },
-  { name: "Air Fryer with OTG", img: "/images/upcoming/airfryer-otg.avif" },
-  { name: "Gas Hobs", img: "/images/upcoming/gas-hob.avif" },
-  { name: "Infrared Cooktop", img: "/images/upcoming/infrared-cooktop.avif" },
+// fit "contain": cut-out product shot on white, shown whole instead of cropped to fill the card.
+// fit "poster": a photo with its own dark backdrop, shown whole but larger, framed on a dark card.
+export const upcomingProducts: { name: string; img: string; fit?: "contain" | "poster" }[] = [
+  { name: "Stick-type Vacuum Cleaner", img: "/images/upcoming/stick-vacuum.avif", fit: "poster" },
+  { name: "Air Fryer with OTG", img: "/images/upcoming/airfryer-otg.avif", fit: "contain" },
+  { name: "Gas Hobs", img: "/images/upcoming/gas-hob.avif", fit: "contain" },
+  { name: "Infrared Cooktop", img: "/images/upcoming/infrared-cooktop.avif", fit: "contain" },
+  { name: "Air Purifier", img: "/images/upcoming/air-purifier.avif" },
 ];
 
 // ---------------------------------------------------------------- products
@@ -406,7 +415,7 @@ export const catalogueDocs = [
 // Marketing quotes (client copy doc, Dec 2026). Rendered with quote marks by the page.
 export const aboutQuotes = [
   "From laser cutting to final assembly, we’re a manufacturer that shapes kitchen chimneys in Sonipat.",
-  "We’re the manufacturer behind kitchen chimneys for Indian appliance brands, made on our Sonipat shop floor.",
+  "We’re the manufacturer behind kitchen chimneys for Indian appliance brands, made in our Sonipat plant.",
   "At ASVA, we’re a manufacturer that puts kitchen chimney noise to the test in-house.",
   "We’re a manufacturer that takes chimney bodies from sheet metal to powder-coated finish under one roof.",
 ];

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutQuotes, clients, facility, fanair, mission } from "@/lib/data";
+import { aboutQuotes, clients, facility, fanair, missionVision } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -84,27 +84,23 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Mission */}
-      <section className="relative isolate overflow-hidden bg-forest py-[66px] text-white sm:py-[94px]">
-        <Image src="/images/company/hood-assembly-line.avif" alt="" fill sizes="100vw" className="-z-10 object-cover" />
-        {/* Green tint keeps the white text readable over the photo. */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-forest-950/90 via-forest/85 to-forest/70" />
-        <div className="relative mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <h2 className="font-display text-6xl leading-[0.95] sm:text-7xl">
-              Our
-              <br />
-              <span className="italic text-saffron">Mission</span>
-            </h2>
-          </Reveal>
-          <ol className="divide-y divide-white/15 border-y border-white/15 lg:col-span-8">
-            {mission.map((m, i) => (
-              <Reveal as="li" key={m} delay={i * 70} className="group flex items-center gap-6 py-6">
-                <span className="w-12 shrink-0 font-display text-3xl text-saffron">0{i + 1}</span>
-                <span className="font-display text-2xl transition-transform duration-300 group-hover:translate-x-2 sm:text-3xl">{m}</span>
-              </Reveal>
-            ))}
-          </ol>
+      {/* Mission & Vision: minimal, text only. Two columns on white, mission left and vision right,
+          split by a thin vertical rule (a horizontal one when stacked on phones). */}
+      <section className="border-y border-forest-950/10 bg-white py-16 sm:py-24">
+        <div className="mx-auto grid max-w-7xl px-4 sm:px-6 lg:grid-cols-2">
+          {missionVision.map((m, i) => (
+            <Reveal
+              key={m.label}
+              delay={i * 150}
+              className={i === 0 ? "pb-12 lg:pr-16 lg:pb-0" : "border-t border-forest-950/10 pt-12 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16"}
+            >
+              <h2 className="font-display text-[2.4rem] leading-[1.1] text-forest-950 sm:text-[3.2rem]">
+                Our <em className="text-forest">{m.word}</em>
+              </h2>
+              <span className="mt-6 block h-0.5 w-12 bg-saffron" />
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-forest-950/70 text-pretty sm:text-xl">{m.text}</p>
+            </Reveal>
+          ))}
         </div>
       </section>
 

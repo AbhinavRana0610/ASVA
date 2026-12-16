@@ -119,7 +119,7 @@ export default function CataloguePage() {
             <Heading
               eyebrow="Specifications"
               title="Every model at a glance."
-              text="All chimneys: black powder-coated GPSP 0.50 mm (±0.05) body, 0.5 mm GPSP hood. Prices on request: contact us for current prices and dealer rates."
+              text="All chimneys: black powder-coated GPSP 0.50 mm (±0.05) body, 0.5 mm GPSP hood. Prices on request: contact us for current prices."
             />
           </Reveal>
           <Reveal delay={100}>

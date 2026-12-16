@@ -71,7 +71,6 @@ export default function ContactForm() {
         <select name="interest" className={field} defaultValue="Product enquiry">
           <option>Product enquiry</option>
           <option>OEM / third-party manufacturing</option>
-          <option>Dealership / distribution</option>
           <option>Price list & catalogue</option>
           <option>After-sales support</option>
         </select>

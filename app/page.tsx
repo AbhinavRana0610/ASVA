@@ -6,8 +6,7 @@ import HeroSlider, { type HeroSlide } from "@/components/HeroSlider";
 import SeriesTabs, { type SeriesTab } from "@/components/SeriesTabs";
 import ProductRail from "@/components/ProductRail";
 import ZoomImage from "@/components/ZoomImage";
-import TiltCard from "@/components/TiltCard";
-import UpcomingStrip from "@/components/UpcomingStrip";
+import UpcomingSlider from "@/components/UpcomingSlider";
 import { Arrow, Button, Eyebrow, Heading } from "@/components/ui";
 import {
   chimneySeries,
@@ -444,29 +443,11 @@ export default function Home() {
           <Reveal>
             <Heading title={<>The upcoming <em>collection</em></>} text="Smart, connected chimneys and a new family of kitchen and cleaning appliances." />
           </Reveal>
-          <div className="mt-12 grid gap-3 lg:grid-cols-3">
-            {upcomingCollection.map((u, i) => (
-              <Reveal key={u.name} delay={i * 200} variant="unveil">
-                <TiltCard className="group aspect-[4/5] overflow-hidden bg-mint">
-                  <Image src={u.img} alt={u.name} fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                  <span className="absolute top-4 left-4 flex items-center gap-2 bg-white px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-forest">
-                    <span className="relative flex h-1.5 w-1.5">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-forest opacity-75 motion-reduce:animate-none" />
-                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-forest" />
-                    </span>
-                    Coming soon
-                  </span>
-                  <div className="unveil-text absolute inset-x-6 bottom-6 text-white">
-                    <h3 className="text-2xl leading-tight">{u.name}</h3>
-                    <p className="accent mt-1 text-lg text-white/80">{u.text}</p>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            ))}
-          </div>
-          <UpcomingStrip items={upcomingProducts} />
         </div>
+        {/* The three chimneys and the new appliances share one auto-playing row, edge to edge of the screen. */}
+        <Reveal delay={150} className="mt-12">
+          <UpcomingSlider items={[...upcomingCollection, ...upcomingProducts]} />
+        </Reveal>
       </section>
     </>
   );

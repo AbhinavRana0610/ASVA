@@ -210,7 +210,7 @@ async function SeriesContent({ params }: { params: Promise<{ series: string }> }
                 </tbody>
               </table>
             </div>
-            <p className="mt-4 text-xs text-forest-950/50">Suction ±10%. Contact us for current prices and dealer rates.</p>
+            <p className="mt-4 text-xs text-forest-950/50">Suction ±10%. Contact us for current prices.</p>
           </Reveal>
         </div>
       </section>
