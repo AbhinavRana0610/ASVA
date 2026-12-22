@@ -9,11 +9,11 @@ export const company = {
   intro:
     "Kitchen chimneys and home appliances, manufactured in Barhi, Sonipat.",
   address: [
-    "Flat No. 13, Phase-3, HSIIDC Industrial Area",
+    "Plot No. 13, Sector-22, Phase-3, HSIIDC Industrial Area",
     "Barhi Industrial Area, Sonipat",
     "Haryana – 131101, India",
   ],
-  phones: ["+91 98119 37730"],
+  phones: ["+91 98119 37730", "+91 83684 74702"],
   whatsapp: "919811937730",
   email: "anuragbansal@asvaindia.co.in",
   website: "www.asvaindia.co.in",
@@ -74,7 +74,7 @@ export const facility = {
   summary:
     "Automatic powder coating line, spot welding (4), drum manufacturing set, NPT/BIS/QC lab and sound testing room.",
   stats: [
-    { value: 60000, suffix: "", label: "sq ft production area", format: true },
+    { value: 100000, suffix: "", label: "sq ft production area", format: true },
     { value: 2, suffix: "", label: "3 kW double-pallet lasers" },
     { value: 5, suffix: "", label: "CNC hydraulic bending presses" },
     { value: 15, suffix: "", label: "power presses" },
@@ -148,16 +148,16 @@ export const newLaunches = [
 export const upcomingCollection = [
   { name: "Android Chimney", text: "Built-in streaming display", img: "/images/upcoming/android-chimney.avif" },
   { name: "In-built Wi-Fi & Voice Control Chimney", text: "Connected control", img: "/images/upcoming/wifi-voice-chimney.avif" },
-  { name: "Pyramid SS-Mirror", text: "Stainless steel mirror finish", img: "/images/upcoming/pyramid-ss-mirror.avif" },
+  { name: "Pyramid SS-Mirror", text: "Stainless steel mirror finish", img: "/images/upcoming/pyramid-ss-mirror-kitchen.avif" },
 ];
 
 // fit "contain": cut-out product shot on white, shown whole instead of cropped to fill the card.
 // fit "poster": a photo with its own dark backdrop, shown whole but larger, framed on a dark card.
 export const upcomingProducts: { name: string; img: string; fit?: "contain" | "poster" }[] = [
   { name: "Stick-type Vacuum Cleaner", img: "/images/upcoming/stick-vacuum.avif", fit: "poster" },
-  { name: "Air Fryer with OTG", img: "/images/upcoming/airfryer-otg.avif", fit: "contain" },
-  { name: "Gas Hobs", img: "/images/upcoming/gas-hob.avif", fit: "contain" },
-  { name: "Infrared Cooktop", img: "/images/upcoming/infrared-cooktop.avif", fit: "contain" },
+  { name: "Air Fryer with OTG", img: "/images/upcoming/airfryer-otg-kitchen.avif" },
+  { name: "Cook Top/Built in HOB", img: "/images/upcoming/gas-hob-kitchen.avif" },
+  { name: "Infrared Cooktop", img: "/images/upcoming/infrared-cooktop-kitchen.avif" },
   { name: "Air Purifier", img: "/images/upcoming/air-purifier.avif" },
 ];
 

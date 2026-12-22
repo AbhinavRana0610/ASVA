@@ -189,7 +189,7 @@ export default function VacuumModels({ models, whatsapp }: { models: VacuumModel
                   Bulk orders & <em className="text-saffron">OEM enquiries</em>
                 </p>
                 <ul className="mt-5 space-y-2 text-sm text-white/75">
-                  {["Manufactured at our 60,000 sq ft plant", "Tank sizes: 12, 15, 20, 35, 42 L", "Reliable after-sales support"].map((t) => (
+                  {["Manufactured at our 1,00,000 sq ft plant", "Tank sizes: 12, 15, 20, 35, 42 L", "Reliable after-sales support"].map((t) => (
                     <li key={t} className="flex gap-3">
                       <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-saffron" />
                       {t}

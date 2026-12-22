@@ -28,8 +28,8 @@ import {
 
 const heroSlides: HeroSlide[] = [
   { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Built by us.\nMade yours.", accent: "", lead: "Leading Kitchen Chimney Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", lead: "Leading Vacuum Cleaner Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
-  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", tag: "Upcoming Product", lead: "Leading Android Chimney Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", lead: "Leading Kitchen Chimney Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", lead: "Leading Kitchen Chimney Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
 ];
 
 const processSteps = [
@@ -84,7 +84,7 @@ const help = [
 // Cropped from the factory photo collage (images/company/shopfloor.avif).
 const facilityPhotos: { img: string; label: string; span?: string }[] = [
   { img: "/images/company/factory.avif", label: "Our plant, Barhi, Sonipat", span: "col-span-2 row-span-2" },
-  { img: "/images/facility/shop-floor-overview.avif", label: "60,000 sq ft shop floor", span: "col-span-2" },
+  { img: "/images/facility/shop-floor-overview.avif", label: "1,00,000 sq ft shop floor", span: "col-span-2" },
   { img: "/images/facility/cnc-bending-press-1.avif", label: "CNC bending presses" },
   { img: "/images/facility/power-presses.avif", label: "Power presses" },
   { img: "/images/facility/spot-welding.avif", label: "Spot welding" },

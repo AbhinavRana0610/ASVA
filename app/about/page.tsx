@@ -49,7 +49,7 @@ export default function AboutPage() {
               </div>
               <div className="absolute right-0 bottom-0 bg-forest px-6 py-5 text-white sm:px-8 sm:py-6">
                 <p className="font-display text-4xl leading-none sm:text-5xl">
-                  <Counter to={60000} format />
+                  <Counter to={100000} format />
                 </p>
                 <p className="mt-2 text-xs uppercase tracking-[0.2em] text-white/70">sq ft plant · Barhi, Sonipat</p>
               </div>
@@ -93,17 +93,17 @@ export default function AboutPage() {
               {missionVision.map((m, i) => {
                 const dark = i === 1;
                 return (
-                  <div key={m.label} className={`flex flex-col p-8 sm:p-12 lg:p-16 ${dark ? "bg-forest-950 text-white lg:pl-20" : "bg-white text-forest-950 lg:pr-20"}`}>
+                  <div key={m.label} className={`flex flex-col p-8 sm:p-12 lg:p-20 ${dark ? "bg-forest-950 text-white" : "bg-white text-forest-950"}`}>
                     <span className={`self-start px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] ${dark ? "bg-saffron text-forest-950" : "bg-forest text-white"}`}>{m.when}</span>
                     <h2 className="mt-6 font-display text-[2.4rem] leading-[1.1] sm:text-[3rem]">
                       Our <span className={dark ? "text-saffron" : "text-forest"}>{m.word}</span>
                     </h2>
-                    <p className={`mt-5 text-lg leading-relaxed text-pretty sm:text-xl ${dark ? "text-white/75" : "text-forest-950/70"}`}>{m.text}</p>
+                    <p className={`mt-5 text-[15px] leading-relaxed text-balance sm:text-base ${dark ? "text-white/75" : "text-forest-950/70"}`}>{m.text}</p>
                   </div>
                 );
               })}
               {/* The arrow on the seam between the halves. */}
-              <span aria-hidden className="absolute top-1/2 left-1/2 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-saffron text-forest-950 shadow-lg ring-8 ring-white/70 lg:flex">
+              <span aria-hidden className="absolute top-1/2 left-1/2 hidden h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-saffron text-forest-950 shadow-lg ring-8 ring-saffron/30 lg:flex">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </span>
             </div>

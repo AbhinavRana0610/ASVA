@@ -262,7 +262,9 @@ export default function Navbar() {
               );
             })}
             <li className="mt-8 text-sm text-white/60">
-              <a href={`tel:${company.phones[0].replace(/\s/g, "")}`}>{company.phones[0]}</a>
+              {company.phones.map((p) => (
+                <a key={p} href={`tel:${p.replace(/\s/g, "")}`} className="block w-fit py-1.5">{p}</a>
+              ))}
             </li>
           </ul>
         </div>
