@@ -125,8 +125,6 @@ export const fanair = {
   web: "www.fanair.in",
 };
 
-export const clients = ["Hindware", "Sunshine", "Inalsa", "Kaff", "Lifeguard", "Padmini"];
-
 // Logos cropped from the client-brands slide in ASVA-PDF1.pptx. `h` = display height in px,
 // tuned so square and wide marks look visually balanced.
 export const clientLogos = [
@@ -137,6 +135,7 @@ export const clientLogos = [
   { name: "Lifeguard", src: "/images/clients/lifeguard-new.avif", w: 780, hgt: 302, h: 54 },
   { name: "Padmini", src: "/images/clients/padmini.avif", w: 197, hgt: 90, h: 48 },
   { name: "Cadlec", src: "/images/clients/cadlec.avif", w: 420, hgt: 74, h: 30 },
+  { name: "Livpure", src: "/images/clients/livpure.avif", w: 780, hgt: 268, h: 52 },
 ];
 
 export const newLaunches = [

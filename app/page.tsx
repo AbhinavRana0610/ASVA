@@ -27,9 +27,9 @@ import {
 // Everything below comes from the ASVA documents via lib/data.ts.
 
 const heroSlides: HeroSlide[] = [
-  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a kitchen chimney range that feels unmistakably your own. ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
-  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", text: "Create a vacuum cleaner range that feels unmistakably your own. ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
-  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", tag: "Upcoming Product", text: "Create an Android chimney range that feels unmistakably your own. ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
+  { img: "/images/banner/banner-1-curve-glass-chimney.avif", title: "Built by us.\nMade yours.", accent: "", lead: "Leading Kitchen Chimney Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore chimneys", href: "/products/kitchen-chimneys" },
+  { img: "/images/banner/banner-4-wet-dry-vacuums.avif", title: "Built by us.\nMade yours.", accent: "", lead: "Leading Vacuum Cleaner Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "Explore vacuums", href: "/products/vacuum-cleaners" },
+  { img: "/images/banner/Futuristic Smart Hood Touchscreen Demo.png", title: "Built by us.\nMade yours.", accent: "", tag: "Upcoming Product", lead: "Leading Android Chimney Manufacturer", text: "ASVA works with brands on product direction, third-party manufacturing, finishes, and packaging.", cta: "See what's next", href: "/#upcoming" },
 ];
 
 const processSteps = [
@@ -103,7 +103,7 @@ export default function Home() {
       {/* ------------------------------------------------ CLIENT LOGOS (marquee) */}
       <section aria-label="Brands we manufacture for" className="border-b border-forest-950/10 bg-white py-10 sm:py-12">
         <p className="px-4 text-center text-[11px] font-bold uppercase tracking-[0.22em] text-forest-950/55">
-          The factory behind India&apos;s trusted appliance brands
+          ASVA...The name behind India&apos;s Trusted Appliance Brands
         </p>
         <div className="group relative mt-8 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
           {/* Two identical halves; the track slides -50% so the loop is seamless. */}
@@ -364,10 +364,10 @@ export default function Home() {
             </p>
             <div className="mt-10 border-t border-forest-950/15 pt-8">
               <p className="font-display text-2xl text-forest-950">Our manufacturing, <em className="text-forest">your branding</em></p>
-              {/* All logos stay on one line; each may shrink (keeping its shape) to fit. */}
-              <div className="mt-6 flex flex-nowrap items-center justify-between gap-x-3 sm:gap-x-5">
+              {/* Four logos per row. The multiply blend (against this div's own bg) hides the logos' white boxes. */}
+              <div className="mt-6 grid grid-cols-4 items-center justify-items-center gap-x-4 gap-y-6 bg-mint sm:gap-x-8 sm:gap-y-8">
                 {clientLogos.map((c) => (
-                  <Image key={c.name} src={c.src} alt={`${c.name} logo`} width={c.w} height={c.hgt} style={{ height: c.h * 0.6 }} className="w-auto min-w-0 shrink object-contain" />
+                  <Image key={c.name} src={c.src} alt={`${c.name} logo`} width={c.w} height={c.hgt} style={{ height: c.h * 0.8 }} className="w-auto max-w-full object-contain mix-blend-multiply" />
                 ))}
               </div>
             </div>

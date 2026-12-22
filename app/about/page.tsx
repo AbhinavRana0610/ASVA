@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import { Button, Heading, Icon, PageHero } from "@/components/ui";
-import { aboutQuotes, clients, facility, fanair, missionVision } from "@/lib/data";
+import { aboutQuotes, clientLogos, facility, fanair, missionVision } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -285,8 +285,15 @@ export default function AboutPage() {
               </div>
             </Reveal>
             <Reveal delay={100}>
-              <div className="relative mx-auto aspect-[950/819] w-full max-w-lg overflow-hidden rounded-sm bg-white p-4">
-                <Image src="/images/clients/clients-v2.avif" alt={`Client brands: ${clients.join(", ")}`} fill sizes="(min-width:1024px) 40vw, 100vw" className="object-contain p-4" />
+              <div className="mx-auto w-full max-w-lg rounded-sm bg-white p-4">
+                {/* The grey background shows through the gaps as divider lines. */}
+                <ul className="grid grid-cols-2 gap-1.5 bg-[#404040]">
+                  {clientLogos.map((c) => (
+                    <li key={c.name} className="flex h-24 items-center justify-center bg-white px-4 sm:h-30 sm:px-6">
+                      <Image src={c.src} alt={`${c.name} logo`} width={c.w} height={c.hgt} style={{ height: c.h * 1.2 }} className="w-auto min-w-0 object-contain" />
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           </div>

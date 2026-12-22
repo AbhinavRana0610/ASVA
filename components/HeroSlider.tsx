@@ -20,6 +20,8 @@ export type HeroSlide = {
   accent: string;
   /** Small bracketed note after the title, e.g. "Upcoming Product". */
   tag?: string;
+  /** Larger highlighted line above the text. */
+  lead?: string;
   text: string;
   cta: string;
   href: string;
@@ -99,8 +101,17 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
                 </span>
               )}
             </h1>
+            {s.lead && (
+              <p
+                className={`mt-5 font-display text-2xl font-semibold leading-tight text-saffron transition-all duration-700 sm:text-4xl ${
+                  i === index ? "translate-y-0 opacity-100 delay-500" : "translate-y-6 opacity-0"
+                }`}
+              >
+                {s.lead}
+              </p>
+            )}
             <p
-              className={`mt-4 max-w-xl text-lg text-white/85 transition-all duration-700 sm:text-xl ${
+              className={`${s.lead ? "mt-3" : "mt-4"} max-w-xl text-lg text-white/85 transition-all duration-700 sm:text-xl ${
                 i === index ? "translate-y-0 opacity-100 delay-500" : "translate-y-6 opacity-0"
               }`}
             >
