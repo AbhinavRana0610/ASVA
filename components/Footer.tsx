@@ -123,9 +123,19 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-sm text-white/45 sm:flex-row sm:justify-between">
+          <div className="mt-16 flex flex-col gap-3 border-t border-white/10 pt-8 text-center text-sm text-white/45">
             <p>© {company.name}. All rights reserved.</p>
-            <p>Manufactured in Barhi, Sonipat · Haryana, India</p>
+            <p>
+              Designed and Managed by{" "}
+              <a
+                href="https://promopact.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/80 underline underline-offset-4 transition-colors hover:text-saffron"
+              >
+                Promopact Marketing India Pvt Ltd.
+              </a>
+            </p>
           </div>
         </div>
       </section>
